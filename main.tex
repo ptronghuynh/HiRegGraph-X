@@ -2,7 +2,11 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage[margin=23mm,headheight=16pt,headsep=7mm,footskip=12mm]{geometry}
 \usepackage{amsmath,amssymb,mathptmx,graphicx,booktabs,caption,xcolor,fancyhdr,microtype,titlesec}
+\usepackage{setspace,needspace}
+\usepackage[running]{lineno}
 \usepackage[hidelinks]{hyperref}
+\renewcommand{\linenumberfont}{\normalfont\sffamily\scriptsize\color{ruleink}}
+\setlength{\linenumbersep}{10pt}
 \urlstyle{same}\hypersetup{pdfauthor={Pham Trong Huynh}}
 \definecolor{ink}{HTML}{153E4C}
 \definecolor{ruleink}{HTML}{47636D}
@@ -16,31 +20,35 @@
 \titlespacing*{\subsection}{0pt}{7pt}{4pt}
 \captionsetup{hypcap=false,font=small,labelfont={bf,color=ink},labelsep=period,justification=justified,singlelinecheck=false,skip=6pt}
 \setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
-\linespread{1.045}\emergencystretch=2em
+\emergencystretch=2em\clubpenalty=6000\widowpenalty=6000
 \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
 \raggedbottom
 \begin{document}\thispagestyle{empty}
 \begin{center}{\LARGE\bfseries 
 Hexamer vocabulary size and base composition in promoter–enhancer classification across human and mouse datasets
 }\par \vspace{3pt}{\large Pham Trong Huynh}\par {\small Faculty of Information Technology, Ho Chi Minh City University of Natural Resources and Environment, 236B Le Van Sy, Ho Chi Minh City, Vietnam\\Corresponding author   $\cdot$   pthuynh@hcmunre.edu.vn}\end{center}
+\doublespacing\linenumbers
 \section*{Abstract}
-\textbf{Introduction.} Differences in base composition and annotation criteria complicate comparisons of promoter–enhancer classifiers. We asked whether broader hexamer coverage improves ranking across resources and among sequences of equal GC content. \textbf{Methods.} We evaluated six nested vocabularies in four balanced human and mouse ENCODE and FANTOM5 cohorts of 2,800 windows each. We compared five initialisations of a two-branch classifier, alternative architectures and a GC-only score. Paired genomic block intervals condition on the fitted models and one chromosome split. \textbf{Results.} Increasing vocabulary size from 100 to 4,096 hexamers raised mean area under the receiver operating characteristic curve (AUROC) by 0.0343 and 0.0507 on human ENCODE and FANTOM5, respectively, and by 0.0346 and 0.0282 in mice. The species difference in resource contrasts was $-$0.0228 (95\% interval $-$0.0544 to 0.0085). All gains remained positive across 24 sampling orders. GC count alone ranked below the full model on human ENCODE and above it on mouse FANTOM5. Intervals for the other two differences included zero. Equal-GC pairs comprised 0.85–1.13\% of possible pairs. After also excluding windows lacking a top-100 hexamer, matched concordance increased by 0.0348 and 0.0541 in humans. Both mouse intervals included zero. Frozen DNABERT features with logistic regression outperformed the full model in all four cohorts. \textbf{Conclusion.} Broader vocabularies improved ranking across annotation schemes. Evidence for a gain within GC strata was clearest in humans. These results support evaluating vocabulary coverage separately from architectural complexity.\par
+\textbf{Introduction.} Base composition and annotation criteria complicate comparisons of promoter–enhancer classifiers. We asked whether broader hexamer coverage improves ranking across resources and among sequences of equal GC content. \textbf{Methods.} We trained a two-branch classifier on human ENCODE, adapted it using mouse ENCODE features and evaluated transfer on held-out chromosomes. Four balanced human and mouse ENCODE and FANTOM5 cohorts each contained 2,800 windows. We compared six nested vocabularies across five initialisations, alternative classifiers and a GC-only score. Paired genomic block intervals condition on the fitted models and one chromosome split. \textbf{Results.} Expanding the vocabulary from 100 to 4,096 hexamers increased mean area under the receiver operating characteristic curve (AUROC) by 0.0343 and 0.0507 on human ENCODE and FANTOM5, respectively, and by 0.0346 and 0.0282 in mice. The species difference in resource contrasts was $-$0.0228 (95\% interval $-$0.0544 to 0.0085). Gains remained positive across 24 sampling orders (four distinct designs). GC count alone ranked below the two-branch classifier at full vocabulary on human ENCODE and above it on mouse FANTOM5. The other two GC contrasts had intervals spanning zero. Equal-GC pairs comprised 0.85–1.13\% of possible pairs. After excluding windows lacking a top-100 hexamer, matched concordance increased by 0.0348 and 0.0541 in humans. Both mouse intervals included zero. Frozen DNABERT features with logistic regression outperformed the two-branch classifier in all four cohorts. \textbf{Conclusion.} Broader vocabularies improved ranking across annotation schemes. Evidence for a gain within GC strata was clearest in humans.\par
 {\small\bfseries Keywords — cis-regulatory elements, promoter–enhancer classification, hexamers, GC content, comparative genomics}\par
 \clearpage
 \section{Introduction}
 A classifier that distinguishes promoters from enhancers in one annotation resource may encounter a different biological distinction in another. The ENCODE registry classifies candidate cis-regulatory elements by biochemical signatures and proximity to transcription start sites \cite{encode,ecorr,registry}. FANTOM5 uses cap analysis of gene expression (CAGE) to map transcription initiation and identify transcribed enhancers \cite{promoter,enhancer}. A change of resource can therefore alter both the sequences sampled and the evidence required for class membership.\par
 Base composition provides a particularly informative test of what a classifier learns. Promoters and transcribed enhancers differ in GC content and in other sequence characteristics associated with the breadth of their activity \cite{colbran}. Comparative studies have documented both conserved and divergent features of mammalian regulation \cite{mouse}. In cross-species enhancer prediction, matching genomic background sequences for GC content helps distinguish sequence signals from compositional differences \cite{chen}. A related question arises when both classes consist of annotated regulatory elements. How often does a classifier rank a promoter above an enhancer when the two sequences contain the same total number of G and C bases?\par
+\Needspace{4\baselineskip}
 \subsection{Vocabulary size as a source of variation}
 Short sequence patterns have long been useful for predicting regulatory activity \cite{gkm,gcorr}. Convolutional models learn sequence features directly \cite{deepsea,basenji}, while models with longer receptive fields can integrate regulatory information over greater genomic distances \cite{enformer}. Pretrained encoders also differ in how they partition DNA into tokens \cite{dna,nt}. Comparing these architectures alone leaves the contribution of vocabulary size difficult to isolate.\par
 There are 4,096 distinct DNA hexamers. Restricting the vocabulary to the words most predictive in human ENCODE may preferentially discard information useful in another resource. If so, restoring the full vocabulary should yield a larger gain on FANTOM5 than on ENCODE within the same species. Alternatively, a small vocabulary may impair discrimination even under the original annotation scheme.\par
+\Needspace{4\baselineskip}
 \subsection{Study objectives}
-We estimated the change in ranking when a source-selected vocabulary expands from 100 to 4,096 words. We then asked whether the gain differs by annotation resource within each species and whether those contrasts differ between species. HiRegGraph-X R2 provided a common classifier for this comparison. Single-branch variants, linear baselines and pretrained encoders allowed us to assess the importance of vocabulary size relative to the choice of classifier.\par
-\clearpage
+We estimated the change in ranking when a source-selected vocabulary expands from 100 to 4,096 words. We then asked whether the gain differs by annotation resource within each species and whether those contrasts differ between species. We used the same two-branch classifier throughout the vocabulary comparison. Single-branch variants, linear baselines and pretrained encoders allowed us to assess the importance of vocabulary size relative to the choice of classifier.\par
+\Needspace{4\baselineskip}
 \section{Materials and methods}
+\Needspace{4\baselineskip}
 \subsection{Cohort definitions}
-We used GRCh38 for human and GRCm38 for mouse sequences. In the SCREEN version 4 registry \cite{registry}, positives were promoter-like signatures (PLS) and negatives were proximal enhancer-like signatures (pELS). We excluded distal enhancer-like signatures. For FANTOM5, we linked reprocessed phase 1 and 2 CAGE peaks by full identifier to the transcript association file \cite{promoter,remap}. Positives required a positive transcript count, a named transcript and a numeric distance. Negatives came from the enhancer atlases \cite{enhancer} without an equivalent proximity filter. These definitions determine the meaning of the class labels throughout.\par
+We used GRCh38 for human and GRCm38 for mouse sequences. In the SCREEN version 4 registry \cite{registry}, positives were promoter-like signatures (PLS) and negatives were proximal enhancer-like signatures (pELS). We excluded distal enhancer-like signatures. For FANTOM5, we matched each phase 1 or 2 CAGE peak by its full identifier to the corresponding reprocessed v6 transcript association file \cite{promoter,remap}. A positive required at least one associated transcript, a nonempty transcript name and an integer in the Distance field. This field records the signed distance in base pairs from the peak to the annotated transcription start site (TSS) of the named transcript. Values in both source files ranged from $-$500 to +500 bp, inclusive. We used the supplied associations without applying a further distance cutoff. Negatives came from the enhancer atlases \cite{enhancer} without an equivalent proximity filter. These definitions determine the meaning of the class labels throughout.\par
 Table~\ref{tab:cohorts} accounts for all 28,200 windows. Cohort identifiers combine species (H for human, M for mouse) and resource (E for ENCODE, F for FANTOM5).\par
-\par\medskip\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \captionsetup{position=top}\captionof{table}{Cohorts and chromosome partitions}\label{tab:cohorts}
 \small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
@@ -56,48 +64,51 @@ ME & Mouse ENCODE & 1–5 & 1,400 & 1,400 & 2,800\\
 MF & Mouse FANTOM5 & 1–5 & 1,400 & 1,400 & 2,800\\
 \bottomrule\end{tabular*}\par\footnotesize HE, HF, ME and MF denote the four evaluation cohorts. The selector supplied labels for one ranking control. Mouse labels determined sampling balance but did not enter the adaptation loss.
 \end{minipage}\par\medskip
+\Needspace{4\baselineskip}
 \subsection{Sampling and separation}
 Each observation comprised 200 unambiguous bases on the reference strand, centred on the integer midpoint of an autosomal interval. For overlap screening, the span of an observation covered both the interval and its window. Within each resource, we excluded conflicting annotations and both members of overlapping opposite-class spans.\par
 To limit information leakage \cite{leak,genomics}, we reserved chromosomes 1–5 for evaluation. We rejected candidates overlapping any previously selected span on the same assembly and chromosome, including spans from the other resource. We also excluded exact duplicate sequences and their reverse complements across all subsets. Related sequences with lower identity could remain.\par
 We shuffled each candidate pool with seed 20261221 and alternated classes. Training, validation and selection preceded evaluation in the order HE, ME, HF and MF. Adaptation came last. To test the effect of overlap exclusions, we repeated sampling under every permutation of the four evaluation cohorts while retaining the original candidate order within each pool (Appendix A).\par
-\clearpage
+\Needspace{4\baselineskip}
 \subsection{Hexamer weighting and selection}
 Each 200-base window yielded 195 overlapping hexamers. We estimated inverse document frequencies from the N = 10,000 human ENCODE training windows. For hexamer j, let $c_{ij}$ denote its count in window i and $d_j$ the number of training windows containing it. Equation~\eqref{eq:weight} defines the term frequency–inverse document frequency (TF–IDF) weight before normalisation.\par
-\begin{equation}x_{ij}^{*}=c_{ij}\left[1+\log\left(\frac{1+N}{1+d_j}\right)\right]\label{eq:weight}\end{equation}
+\nopagebreak[3]\begin{equation}x_{ij}^{*}=c_{ij}\left[1+\log\left(\frac{1+N}{1+d_j}\right)\right]\label{eq:weight}\end{equation}
 We normalised each nonzero row to unit Euclidean length and fitted an L2-regularised logistic regression (LR) with inverse regularisation strength 1. Ranking absolute coefficients once yielded nested vocabularies of 100, 250, 500, 1,000, 2,000 and 4,096 words. After restriction to the selected columns, we repeated row normalisation and retained zero rows unchanged.\par
 At 100 words, we compared the source ranking with uniform sampling without replacement, mutual information between word presence and source class, and coefficients fitted on the separate human FANTOM5 selector. Only the last ranking used FANTOM5 labels.\par
+\Needspace{4\baselineskip}
 \subsection{Graph representations}
 For each vocabulary of size m, a randomised truncated singular value decomposition \cite{svd} of the selected training matrix supplied 64 right singular vectors, arranged as columns of V. We used five power iterations and seed 42. The basis and graph were fixed across initialisations for a given vocabulary. In the undirected word graph, edges linked retained reverse complements and words sharing a five-base suffix–prefix overlap in either direction. Adding self-loops and normalising adjacency rows yielded P.\par
-\begin{equation}A=XV,\qquad B=XPV,\qquad V\in\mathbb{R}^{m\times64}\label{eq:graph}\end{equation}
+\nopagebreak[3]\begin{equation}A=XV,\qquad B=XPV,\qquad V\in\mathbb{R}^{m\times64}\label{eq:graph}\end{equation}
 In Equation~\eqref{eq:graph}, X contains the selected weights for n windows. A projects each window directly, whereas B averages the word vectors over adjacent hexamers before projection. Both representations use the same coordinates.\par
 For each query, we selected the ten training windows with highest cosine similarity in A, excluding the query itself. Zero vectors gave tied similarities of zero. We used NumPy argpartition on a fixed training order, with no label-based tie breaking. Each selected neighbour received weight 0.1 in G. The same edges determined both neighbour means in Equation~\eqref{eq:neighbours}, where the subscript tr indexes training rows.\par
-\begin{equation}A_{N}=GA_{\mathrm{tr}},\qquad B_{N}=GB_{\mathrm{tr}},\qquad G\in\mathbb{R}^{n\times N}\label{eq:neighbours}\end{equation}
+\nopagebreak[3]\begin{equation}A_{N}=GA_{\mathrm{tr}},\qquad B_{N}=GB_{\mathrm{tr}},\qquad G\in\mathbb{R}^{n\times N}\label{eq:neighbours}\end{equation}
 Only training windows supplied neighbours. We measured label agreement after graph construction and assessed the influence of zero rows separately (Appendix B).\par
-\clearpage
+\Needspace{4\baselineskip}
 \subsection{Sequence and hexamer branches}
-We used HiRegGraph-X R2 as the reference classifier for the vocabulary comparisons (Figure~\ref{fig:architecture}). Its sequence branch combines the direct representation with the mean of its training neighbours. The second branch applies a shared projection to the graph-smoothed hexamer representation and its neighbour mean.\par
-\par\smallskip\noindent\begin{minipage}{\linewidth}
+The reference classifier was HiRegGraph-X R2 (Figure~\ref{fig:architecture}). R2 denotes the second revision of HiRegGraph-X, which uses fixed graph operators and a shared basis of hexamer vectors. Its sequence branch combines the direct representation with the mean of its training neighbours. The second branch applies a shared projection to the graph-smoothed hexamer representation and its neighbour mean.\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \makebox[\linewidth][c]{\includegraphics[width=0.96\linewidth]{Architecture/HiRegGraph-X_R2.pdf}}
 \captionof{figure}{HiRegGraph-X R2. The sequence and hexamer branches share the same training neighbours. The two hexamer projections share weights. The classifier concatenates the sum of the branch outputs with the refined hexamer projection. Dropout operates only during training.}\label{fig:architecture}\end{minipage}\par\smallskip
 The two graphs encode different relationships. An edge in P connects two hexamers on the basis of their sequence, whereas an edge in G links a window to a training example. For a fixed set of hexamers, only G depends on the distribution of training windows. Both operators remain fixed during optimisation for a given vocabulary.\par
-\clearpage
+\Needspace{4\baselineskip}
 \subsection{Feature scaling and fusion}
 For each of the four blocks in Equation~\eqref{eq:scale}, S subtracts the coordinate-wise training mean and divides by the corresponding training standard deviation, with a denominator floor of 0.0001. Parallel bars denote concatenation along the feature dimension.\par
-\begin{equation}u=[S(A)\Vert S(A_N)],\qquad v=S(B),\qquad w=S(B_N)\label{eq:scale}\end{equation}
+\nopagebreak[3]\begin{equation}u=[S(A)\Vert S(A_N)],\qquad v=S(B),\qquad w=S(B_N)\label{eq:scale}\end{equation}
 The projections $\phi_s$ and $\phi_w$ each comprise an affine transformation followed by a rectified linear unit. The sequence projection maps 128 coordinates to 32. The hexamer projection maps 64 to 32 and shares parameters across the two terms of b in Equation~\eqref{eq:branches}.\par
-\begin{equation}a=\phi_s(u),\qquad b=\phi_w(v)+\alpha\,\phi_w(w),\qquad\alpha=0.1\label{eq:branches}\end{equation}
-\begin{equation}h=[a+b\Vert b],\qquad h\in\mathbb{R}^{n\times64}\label{eq:fused}\end{equation}
+\nopagebreak[3]\begin{equation}a=\phi_s(u),\qquad b=\phi_w(v)+\alpha\,\phi_w(w),\qquad\alpha=0.1\label{eq:branches}\end{equation}
+\nopagebreak[3]\begin{equation}h=[a+b\Vert b],\qquad h\in\mathbb{R}^{n\times64}\label{eq:fused}\end{equation}
 The fused representation h in Equation~\eqref{eq:fused} passes through a 32-unit linear layer, rectification and dropout with probability 0.15. A final linear layer yields the promoter logit z. At inference, dropout is inactive and the sigmoid of z gives the predicted promoter probability.\par
+\Needspace{4\baselineskip}
 \subsection{Training objective}
 We optimised Equation~\eqref{eq:loss} for 30 epochs using full-batch AdamW (adaptive moment estimation with decoupled weight decay) with a learning rate of 0.006 and weight decay of 0.01. The first 20 epochs used binary cross-entropy $\ell$ on source logits and labels y. Epochs 21–30 added covariance alignment \cite{coral}, and epochs 26–30 also incorporated knowledge distillation \cite{distill}.\par
-\begin{equation}\mathcal{L}_e=\ell(z,y)+0.2\,\mathbf{1}_{e>20} L_C+0.3\,\mathbf{1}_{e>25} L_T\label{eq:loss}\end{equation}
+\nopagebreak[3]\begin{equation}\mathcal{L}_e=\ell(z,y)+0.2\,\mathbf{1}_{e>20} L_C+0.3\,\mathbf{1}_{e>25} L_T\label{eq:loss}\end{equation}
 Here e indexes the epoch and each indicator activates one additional term. In Equation~\eqref{eq:terms}, D denotes the difference between the sample covariance matrices of h for the source and adaptation cohorts. The teacher logit t came from an LR model fitted on the same retained source features, so the teacher had no access to omitted words. We multiplied the soft-target loss by the squared temperature, giving a factor of 4 at temperature 2.\par
-\begin{equation}L_C=\frac{\Vert D\Vert_F^2}{4\cdot64^2},\qquad L_T=4\,\ell(z/2,\sigma(t/2))\label{eq:terms}\end{equation}
+\nopagebreak[3]\begin{equation}L_C=\frac{\Vert D\Vert_F^2}{4\cdot64^2},\qquad L_T=4\,\ell(z/2,\sigma(t/2))\label{eq:terms}\end{equation}
 Mouse ENCODE labels determined sampling balance. Only features entered covariance alignment. Epoch 30 was the primary endpoint because it includes both alignment and distillation. The epoch-20 checkpoint provides a comparison before exposure to the adaptation sample. We did not select checkpoints by test performance.\par
-\clearpage
+\Needspace{4\baselineskip}
 \subsection{Architectural comparisons}
 To distinguish the contribution of graph fusion from that of training duration, we compared six variants at epoch 30 using 100, 500 and 4,096 words (Table~\ref{tab:variants}). The same five initialisation seeds applied throughout (13, 42, 123, 2024 and 3407). Each seed also defined a separate random vocabulary for the selection control.\par
-\par\medskip\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \captionsetup{position=top}\captionof{table}{Components retained in each matched-length comparison}\label{tab:variants}
 \small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
@@ -111,31 +122,35 @@ Complete R2 & Yes & Yes & Yes & Yes & Yes\\
 \bottomrule\end{tabular*}\par\footnotesize Addition includes neighbour refinement. Alignment only retains the supervised loss and omits the teacher. A dash indicates that the component was disabled. All variants share the same evaluation rows and training duration.
 \end{minipage}\par\medskip
 The single-branch variants replaced the omitted projection with zeros, preserving the width of the classifier input. The isolated word branch used the window representation B alone. Direct concatenation combined both projections without refining the word branch. Cross addition introduced the neighbour term in Equation~\eqref{eq:branches} and the sum in Equation~\eqref{eq:fused} together. We varied $\alpha$ separately at 100 words and retained checkpoints at epochs 20, 25 and 30 for the complete model.\par
+\Needspace{4\baselineskip}
 \subsection{Alternative classifiers}
 The linear baselines used either full TF–IDF weights or the mean of the full-vocabulary singular vectors weighted by relative hexamer frequency. Two convolutional neural networks (CNNs) took one-hot bases or learned 16-dimensional hexamer embeddings as input. Both used 32 filters of width seven, rectification, global mean pooling and a linear output. Training lasted eight epochs with batches of 256 and a learning rate of 0.004.\par
 We evaluated DNABERT-6 \cite{dna} and the human-reference Nucleotide Transformer (NT-500M) \cite{nt}. DNABERT used overlapping hexamers. NT-500M used non-overlapping hexamers and single bases for the remainder. Frozen encoders supplied mean token representations, excluding special tokens, to LR. In a separate fit at seed 42, we updated the final encoder block and classification head for one epoch at learning rates of 0.00001 and 0.001, respectively, with batches of 32.\par
-\clearpage
+\Needspace{4\baselineskip}
 \subsection{Performance measures}
-AUROC measures the probability that a promoter outranks an enhancer, with half credit for ties \cite{roc}. We summarised precision–recall performance by average precision (AP), weighting precision by increments in recall \cite{pr}. S1 also reports trapezoidal areas. The balanced design fixes the precision baseline at 0.5 \cite{saito}.\par
+AUROC measures the probability that a promoter outranks an enhancer, with half credit for ties \cite{roc}. We examined both ROC and precision–recall curves \cite{pr}. We computed average precision (AP) as the sum of precision values weighted by the corresponding increments in recall. S1 reports trapezoidal areas separately. The balanced design fixes the precision baseline at 0.5 \cite{saito}.\par
 At a promoter probability of at least 0.5, we assigned the positive class. We report accuracy, Matthews correlation coefficient (MCC) and F1 scores \cite{metrics,mcc}. In Equation~\eqref{eq:metrics}, P denotes promoters and N enhancers. TP, FP and FN denote true positives, false positives and false negatives.\par
-\begin{equation}F_{1,P}=\frac{2TP}{2TP+FP+FN},\qquad F_{1,\mathrm{macro}}=\frac{F_{1,P}+F_{1,N}}{2}\label{eq:metrics}\end{equation}
+\nopagebreak[3]\begin{equation}F_{1,P}=\frac{2TP}{2TP+FP+FN},\qquad F_{1,\mathrm{macro}}=\frac{F_{1,P}+F_{1,N}}{2}\label{eq:metrics}\end{equation}
+\Needspace{4\baselineskip}
 \subsection{Paired differences and uncertainty}
 For each cohort, $\Delta$ denotes the mean within-seed AUROC difference between 4,096 and 100 words. Equation~\eqref{eq:contrast} compares the FANTOM5 minus ENCODE differences in $\Delta$ between species. Positive values indicate a larger resource contrast in mice.\par
-\begin{equation}I=(\Delta_{\mathrm{MF}}-\Delta_{\mathrm{ME}})-(\Delta_{\mathrm{HF}}-\Delta_{\mathrm{HE}})\label{eq:contrast}\end{equation}
+\nopagebreak[3]\begin{equation}I=(\Delta_{\mathrm{MF}}-\Delta_{\mathrm{ME}})-(\Delta_{\mathrm{HF}}-\Delta_{\mathrm{HE}})\label{eq:contrast}\end{equation}
 To preserve local genomic dependence \cite{kunsch,block}, we assigned windows to 1-megabase blocks by chromosome and start coordinate. Within each species we sampled occupied blocks with replacement 2,000 times, sharing multiplicities across resources and classifiers. We recomputed each score per fit, averaged across initialisations and formed paired differences before rounding.\par
 We assigned ties half credit and checked weighted AUROC against scikit-learn. The 95\% percentile intervals condition on the fitted models and split. All secondary contrasts are exploratory and unadjusted. Sample standard deviations describe variation across initialisations on that split.\par
+\Needspace{4\baselineskip}
 \subsection{Concordance at equal GC content}
 In Equation~\eqref{eq:matching}, $\Omega$ contains all pairs in which promoter i and enhancer j have the same total GC count. The scores $p_i$ and $p_j$ are their predicted promoter probabilities. We computed concordance per seed and averaged across seeds.\par
-\begin{equation}C_{\mathrm{GC}}=\frac{1}{|\Omega|}\sum_{(i,j)\in\Omega}\left[\mathbf{1}_{p_i>p_j}+\frac{1}{2}\mathbf{1}_{p_i=p_j}\right]\label{eq:matching}\end{equation}
-Pairs had equal weight. Each bootstrap weight was the product of the two block multiplicities. For the unrestricted GC baseline, the score was the total number of G and C bases.\par
-\clearpage
+\nopagebreak[3]\begin{equation}C_{\mathrm{GC}}=\frac{1}{|\Omega|}\sum_{(i,j)\in\Omega}\left[\mathbf{1}_{p_i>p_j}+\frac{1}{2}\mathbf{1}_{p_i=p_j}\right]\label{eq:matching}\end{equation}
+Each eligible pair had equal weight. When $\Omega$ includes all promoter–enhancer pairs, $C_{\mathrm{GC}}$ in Equation~\eqref{eq:matching} equals AUROC under the same half-credit rule for ties. Each bootstrap weight was the product of the two block multiplicities. For the unrestricted GC baseline, the score was the total number of G and C bases.\par
+\Needspace{4\baselineskip}
 \section{Results}
+\Needspace{4\baselineskip}
 \subsection{Vocabulary expansion improved discrimination in all four cohorts}
 Mean AUROC ranged from 0.6927 to 0.7402 with 100 hexamers and from 0.7209 to 0.7894 with the full vocabulary (Table~\ref{tab:sweep}). In human FANTOM5, mean AUROC increased from 0.7387 to 0.7894. This gain corresponds to approximately five additional correct rankings per 100 promoter–enhancer comparisons, allowing half credit for ties.\par
-\par\smallskip\noindent\begin{minipage}{\linewidth}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \makebox[\linewidth][c]{\includegraphics[width=1\linewidth]{figures/sweep.pdf}}
 \captionof{figure}{Vocabulary size and ranking performance. Points show five-seed means. Bars show one sample standard deviation across initialisations on the same split. Horizontal spacing is categorical.}\label{fig:sweep}\end{minipage}\par\smallskip
-\par\medskip\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \captionsetup{position=top}\captionof{table}{AUROC by vocabulary size and cohort}\label{tab:sweep}
 \footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
@@ -149,13 +164,13 @@ Mean AUROC ranged from 0.6927 to 0.7402 with 100 hexamers and from 0.7209 to 0.7
 \bottomrule\end{tabular*}\par\footnotesize Entries are mean $\pm$ sample standard deviation over five initialisations. All rows use the complete classifier at epoch 30 and the source ranking.
 \end{minipage}\par\medskip
 The largest vocabulary yielded the highest mean AUROC in each cohort, although intermediate changes were not monotonic (Figure~\ref{fig:sweep}). Human ENCODE declined between 1,000 and 2,000 words. Mouse FANTOM5 declined between 250 and 500. From 250 words onward, every window contained a selected hexamer (Table~\ref{tab:zeros}). Restricting both endpoint models to windows represented at 100 words yielded gains of 0.0283 to 0.0502 (Table~\ref{tab:robust}).\par
-\clearpage
+\Needspace{4\baselineskip}
 \subsection{Resource contrasts differed in direction between species}
 The full vocabulary yielded higher AUROC than the 100-word subset for every initialisation in each cohort (Figure~\ref{fig:seeds}). On mouse ENCODE, the gain ranged from 0.0237 to 0.0485 across initialisations. The paired genomic block intervals excluded zero for each of the four cohort gains (Table~\ref{tab:contrasts}). The smallest mean gain occurred on mouse FANTOM5 (0.0282, 95\% interval 0.0124 to 0.0453).\par
-\par\smallskip\noindent\begin{minipage}{\linewidth}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \makebox[\linewidth][c]{\includegraphics[width=1\linewidth]{figures/seeds.pdf}}
 \captionof{figure}{Within-seed changes in AUROC. Each symbol represents one initialisation. Lines connect the smallest and largest changes within a cohort. Vertical offsets separate overlapping observations.}\label{fig:seeds}\end{minipage}\par\smallskip
-\par\medskip\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \captionsetup{position=top}\captionof{table}{Paired gains and resource contrasts}\label{tab:contrasts}
 \small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
@@ -172,10 +187,10 @@ Mouse $-$ human contrast & $-$0.0228 & $-$0.0544 & 0.0085\\
 \bottomrule\end{tabular*}\par\footnotesize Upper rows compare 4,096 with 100 words. Lower rows compare those gains. Bounds are percentile limits from 2,000 paired genomic block samples.
 \end{minipage}\par\medskip
 The resource contrast was 0.0164 in humans and $-$0.0064 in mice. Both intervals included zero, as did the interaction of $-$0.0228 (95\% interval $-$0.0544 to 0.0085). In a sensitivity analysis, the 24 sampling orders produced four distinct evaluation designs. All four gains remained positive in every design (Table~\ref{tab:order}). The interaction ranged from $-$0.0255 to $-$0.0217, with each interval spanning zero (Table~\ref{tab:orderci}).\par
-\clearpage
+\Needspace{4\baselineskip}
 \subsection{Selection criteria at a fixed vocabulary size}
 At 100 words, source coefficients yielded higher AUROC than random sampling in all four cohorts (Table~\ref{tab:controls}). Differences ranged from 0.0297 to 0.0622. The four paired intervals excluded zero, whereas all intervals comparing the source ranking with mutual information included zero (Table~\ref{tab:selectci}).\par
-\par\medskip\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \captionsetup{position=top}\captionof{table}{Selection rules at a fixed budget of 100 words}\label{tab:controls}
 \small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
@@ -186,9 +201,10 @@ Mutual information & 0.7010 & 0.7399 & 0.7395 & 0.7046\\
 Target coefficients & 0.6887 & 0.7464 & 0.7090 & 0.6978\\
 \bottomrule\end{tabular*}\par\footnotesize Values are mean AUROC. The target ranking used a separate set of human FANTOM5 examples. Random selection changed with the initialisation seed.
 \end{minipage}\par\medskip
-The human FANTOM5 selector increased mean human FANTOM5 AUROC from 0.7387 to 0.7464, although the interval for this difference included zero. Human ENCODE AUROC fell from 0.7108 to 0.6887. Both the resource and the number of labelled examples varied between the two selectors.\par
+The human FANTOM5 selector increased mean human FANTOM5 AUROC from 0.7387 to 0.7464, although the interval for this difference included zero. Relative to source selection, target selection reduced AUROC by 0.02201 on human ENCODE and 0.03125 on mouse ENCODE. Both 95\% intervals for these decreases excluded zero (Table~\ref{tab:selectci}). Both the resource and the number of labelled examples varied between the two selectors.\par
+\Needspace{4\baselineskip}
 \subsection{Graph connectivity and neighbourhood composition}
-\par\medskip\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \captionsetup{position=top}\captionof{table}{Graph connectivity and observed label agreement}\label{tab:graphs}
 \footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
@@ -203,10 +219,10 @@ The human FANTOM5 selector increased mean human FANTOM5 AUROC from 0.7387 to 0.7
 \end{minipage}\par\medskip
 The number of undirected hexamer links rose from 44 to 18,390 as the vocabulary expanded (Table~\ref{tab:graphs}). The sequence graph retained ten training neighbours per query, yielding 28,000 directed edges per evaluation cohort.\par
 In human FANTOM5, agreement between query and neighbour labels rose to 0.6340 at 2,000 words and declined to 0.6262 at 4,096. AUROC nevertheless peaked at 4,096 words. The local frequency of same-class neighbours thus followed a different trajectory from discrimination across all promoter–enhancer pairs.\par
-\clearpage
+\Needspace{4\baselineskip}
 \subsection{Ranking and classification at a common threshold}
 Table~\ref{tab:metrics} reports average precision alongside AUROC and threshold-dependent measures. Figure~\ref{fig:curves} shows how precision and sensitivity varied across thresholds.\par
-\par\medskip\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \captionsetup{position=top}\captionof{table}{Performance at three representative vocabulary sizes}\label{tab:metrics}
 \footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
@@ -228,14 +244,14 @@ MF & 500 & 0.6476 & 0.6213 & 0.6459 & 0.7034 & 0.7450 & 0.2982\\
 MF & 4,096 & 0.6691 & 0.6281 & 0.6650 & 0.7209 & 0.7713 & 0.3470\\
 \bottomrule\end{tabular*}\par\footnotesize Scores are five-seed means. F1+ denotes promoter F1. AP denotes average precision. Accuracy, both F1 scores and MCC use the same threshold of 0.5.
 \end{minipage}\par\medskip
-\par\smallskip\noindent\begin{minipage}{\linewidth}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \makebox[\linewidth][c]{\includegraphics[width=0.92\linewidth]{figures/curves.pdf}}
 \captionof{figure}{Ranking curves at 4,096 words. Curves average five runs after interpolation on a common grid. The dashed reference lines show random ranking at the observed class balance. AUROC and average precision were calculated before interpolation and averaging.}\label{fig:curves}\end{minipage}\par\smallskip
 At 4,096 words, human FANTOM5 had higher AP than mouse ENCODE (0.8235 versus 0.7940) but lower promoter recall at the common threshold (0.6081 versus 0.7071).\par
-\clearpage
+\Needspace{4\baselineskip}
 \subsection{Vocabulary gains across architectural variants}
 All six variants improved from 100 to 4,096 words in each cohort (Table~\ref{tab:ablation}, Figure~\ref{fig:ablation}).\par
-\par\medskip\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \captionsetup{position=top}\captionof{table}{AUROC across six architectural variants}\label{tab:ablation}
 \small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
@@ -262,14 +278,14 @@ All six variants improved from 100 to 4,096 words in each cohort (Table~\ref{tab
 4,096 & Complete R2 & 0.7450 & 0.7894 & 0.7748 & 0.7209\\
 \bottomrule\end{tabular*}\par\footnotesize Five-seed means at epoch 30. Complete R2 uses the same predictions as the main vocabulary comparison. Single-branch variants set the other branch to zero.
 \end{minipage}\par\medskip
-\par\smallskip\noindent\begin{minipage}{\linewidth}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \makebox[\linewidth][c]{\includegraphics[width=0.88\linewidth]{figures/ablation.pdf}}
 \captionof{figure}{AUROC gains over the corresponding 100-word variant. Both panels use the same colour scale. Darker shading indicates larger gains.}\label{fig:ablation}\end{minipage}\par\smallskip
 At 4,096 words, the isolated hexamer branch ranked above R2 in every cohort. Only the human FANTOM5 interval excluded zero (Table~\ref{tab:fixed}).\par
-\clearpage
+\Needspace{4\baselineskip}
 \subsection{Training duration and neighbour weighting}
 On human FANTOM5, the isolated hexamer branch exceeded R2 by 0.0089 AUROC (95\% interval 0.0033 to 0.0146). This comparison removes several components together. We therefore examined the final training stage separately.\par
-\par\medskip\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \captionsetup{position=top}\captionof{table}{AUROC at successive training checkpoints}\label{tab:phases}
 \footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrlrrrr@{}}\toprule
@@ -288,7 +304,7 @@ On human FANTOM5, the isolated hexamer branch exceeded R2 by 0.0089 AUROC (95\% 
 \bottomrule\end{tabular*}\par\footnotesize Five-seed means along the same training trajectories. Phase 2 adds alignment after epoch 20. Phase 3 also adds the teacher after epoch 25. These checkpoints differ in duration.
 \end{minipage}\par\medskip
 Human FANTOM5 AUROC fell from 0.8001 to 0.7894 between epochs 20 and 30 (Table~\ref{tab:phases}). Training duration and objective changed together. At equal duration, adding the teacher increased AUROC by 0.0032 in this cohort. Across cohorts the changes were small, ranging from 0.0007 to 0.0032. Only the mouse ENCODE interval included zero (Table~\ref{tab:fixed}).\par
-\par\medskip\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \captionsetup{position=top}\captionof{table}{Sensitivity to word-neighbour weight at 100 words}\label{tab:alpha}
 \small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
@@ -300,13 +316,13 @@ Human FANTOM5 AUROC fell from 0.8001 to 0.7894 between epochs 20 and 30 (Table~\
 \bottomrule\end{tabular*}\par\footnotesize Mean AUROC at epoch 30. Six decimals expose small rank changes and do not imply that cohort performance is known to that precision.
 \end{minipage}\par\medskip
 At 100 words, varying $\alpha$ from 0.01 to 1.00 yielded mean human FANTOM5 AUROCs between 0.7381 and 0.7393 (Table~\ref{tab:alpha}). This limited sensitivity applies to the smallest vocabulary.\par
-\clearpage
+\Needspace{4\baselineskip}
 \subsection{GC content separated the classes to different degrees}
 Promoters had a higher median GC count than enhancers in every cohort (Figure~\ref{fig:gc}). The separation was greatest in human FANTOM5, with medians of 119 and 90 bases, respectively. GC count alone also yielded its highest AUROC in this cohort (Table~\ref{tab:comp}).\par
-\par\smallskip\noindent\begin{minipage}{\linewidth}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \makebox[\linewidth][c]{\includegraphics[width=1\linewidth]{figures/gc.pdf}}
-\captionof{figure}{Distribution of total GC counts in 200-base windows. Each point shows the percentage of its class in a bin of five consecutive GC counts. Blue solid lines indicate promoters and orange dashed lines indicate enhancers.}\label{fig:gc}\end{minipage}\par\smallskip
-\par\medskip\noindent\begin{minipage}{\linewidth}
+\captionof{figure}{Distribution of total GC counts in 200-base windows. Each point shows the percentage of its class in a bin of five consecutive GC counts.}\label{fig:gc}\end{minipage}\par\smallskip
+\par\medskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \captionsetup{position=top}\captionof{table}{GC content, ranking performance and matched pair coverage}\label{tab:comp}
 \footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
@@ -318,13 +334,13 @@ MF & 115 & 97 & 0.7409 & 0.7209 & 0.0200 & 22,068 & 1.13\%\\
 \bottomrule\end{tabular*}\par\footnotesize Prom. and Enh. give median GC counts. GC and R2 give AUROC for the count alone and the full vocabulary at epoch 30. Pairs and share refer to equal-GC comparisons among 1,960,000 possible pairs.
 \end{minipage}\par\medskip
 Exact agreement in GC count restricted the analysis to 0.85–1.13\% of the 1,960,000 possible pairs per cohort. Yet 88.4–97.8\% of individual windows contributed to at least one eligible pair. Pair coverage and window coverage differ because each window can be compared with several members of the other class.\par
-\clearpage
+\Needspace{4\baselineskip}
 \subsection{Discrimination within GC strata}
 At epoch 30, GC count alone ranked below R2 in human ENCODE and above R2 in mouse FANTOM5. The latter difference was 0.0200 (95\% interval 0.0064 to 0.0338). The corresponding differences for human FANTOM5 (0.0034) and mouse ENCODE ($-$0.0018) were compatible with either direction (Table~\ref{tab:fixed}).\par
-\par\smallskip\noindent\begin{minipage}{\linewidth}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \makebox[\linewidth][c]{\includegraphics[width=1\linewidth]{figures/matched.pdf}}
 \captionof{figure}{Change in concordance from 100 to 4,096 words. Circles show AUROC gains across all pairs. Squares show gains among pairs with equal GC counts. Bars denote paired 95\% genomic block intervals. The dotted line marks zero.}\label{fig:matched}\end{minipage}\par\smallskip
-\par\medskip\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \captionsetup{position=top}\captionof{table}{Concordance restricted to identical GC counts}\label{tab:matched}
 \small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
@@ -339,10 +355,10 @@ Interaction & – & – & $-$0.0395 & $-$0.0977 & 0.0190\\
 \end{minipage}\par\medskip
 Figure~\ref{fig:matched} compares unrestricted and equal-GC gains. Under matching, both human intervals excluded zero and both mouse intervals included zero (Table~\ref{tab:matched}). Full-vocabulary concordance among matched pairs was 0.6116 in human FANTOM5 and 0.5434 in mouse FANTOM5.\par
 Restricting the same pairs further to windows containing a top-100 hexamer preserved the human gains (0.0348 and 0.0541). Uncertainty remained greater in mice relative to the estimated effects (Table~\ref{tab:robust}).\par
-\clearpage
+\Needspace{4\baselineskip}
 \subsection{Comparison with alternative classifiers}
 Five of eight comparators exceeded R2 in at least three cohorts (Table~\ref{tab:models}). Frozen and partially tuned DNABERT both ranked above R2 in all four. Each encoder configuration represents a single fit.\par
-\par\medskip\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \captionsetup{position=top}\captionof{table}{AUROC for alternative classifiers and HiRegGraph-X R2}\label{tab:models}
 \small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
@@ -361,17 +377,17 @@ NT-500M tuned & 0.7373 & 0.8159 & 0.7753 & 0.7369\\
 HiRegGraph-X R2 & 0.7450 & 0.7894 & 0.7748 & 0.7209\\
 \bottomrule\end{tabular*}\par\footnotesize LR denotes logistic regression. Frozen representations use LR. Tuned models update the final encoder block and head. CNNs and R2 use five seeds. Other entries are single fits.
 \end{minipage}\par\medskip
-\par\smallskip\noindent\begin{minipage}{\linewidth}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \makebox[\linewidth][c]{\includegraphics[width=0.97\linewidth]{figures/modeldiff.pdf}}
 \captionof{figure}{AUROC difference relative to full-vocabulary R2 (comparator minus R2). Values to the right of zero favour the comparator. Symbols distinguish cohorts. Horizontal bars show paired 95\% genomic block intervals.}\label{fig:modeldiff}\end{minipage}\par\smallskip
 The advantage of frozen DNABERT ranged from 0.0123 to 0.0235. All four paired intervals excluded zero (Figure~\ref{fig:modeldiff}). For mean vectors with LR, the difference changed sign between human ENCODE ($-$0.0152) and human FANTOM5 (0.0133).\par
-\clearpage
+\Needspace{4\baselineskip}
 \subsection{Validation and computational cost}
 We retained epoch 30 despite the late decline in validation AUROC at full vocabulary (Figure~\ref{fig:validation}). Human FANTOM5 AUROC exceeded the GC baseline at epoch 20 (0.8001 versus 0.7929) and fell below it at epoch 30 (0.7894). Both intervals for this comparison included zero. On mouse ENCODE the interval favoured R2 at epoch 20 and included zero at epoch 30. The vocabulary gain was positive at both checkpoints in all cohorts.\par
-\par\smallskip\noindent\begin{minipage}{\linewidth}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \makebox[\linewidth][c]{\includegraphics[width=1\linewidth]{figures/validation.pdf}}
 \captionof{figure}{Human ENCODE validation scores from three vocabulary settings. Bars indicate one sample standard deviation over five seeds. The last observation uses the same endpoint as the main results.}\label{fig:validation}\end{minipage}\par\smallskip
-\par\medskip\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \captionsetup{position=top}\captionof{table}{CPU timings at each vocabulary size}\label{tab:runtime}
 \small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
@@ -385,32 +401,38 @@ We retained epoch 30 despite the late decline in validation AUROC at full vocabu
 \bottomrule\end{tabular*}\par\footnotesize One graph build per vocabulary. Fitting and forward times are medians across five initialisations. Each timed forward pass processes all 11,200 cached test inputs.
 \end{minipage}\par\medskip
 On an AMD Ryzen 7 6800H CPU with three computational threads, graph construction at full vocabulary took 4.465 seconds after shared feature extraction (Table~\ref{tab:runtime}). The median forward pass took 4.666 milliseconds for one batch of 11,200 cached evaluation inputs. This estimate excludes feature extraction and graph construction.\par
+\Needspace{4\baselineskip}
 \subsection{Reproducibility of prediction scores}
-The 283 sets of predictions yielded 1,132 cohort-level records. Replaying the 265 graph and convolutional checkpoints in the original environment yielded a maximum absolute logit difference of zero. Table~\ref{tab:inventory} accounts for the remaining 18 fitted states.\par
-\clearpage
+The 283 sets of predictions yielded 1,132 cohort-level records. All 265 graph and convolutional checkpoints met the replay criterion of a maximum absolute logit difference below 0.00001. The observed maximum was zero in the original environment. Table~\ref{tab:inventory} accounts for the remaining 18 fitted states.\par
+\Needspace{4\baselineskip}
 \section{Discussion}
+\Needspace{4\baselineskip}
 \subsection{What a larger vocabulary contributes}
-The advantage of a broader vocabulary was already apparent when training and evaluation used human ENCODE. Thus, changing annotation resource is unnecessary for the loss associated with truncation to appear. Even after removing windows with no retained top-100 word from both evaluation sets, the gain changed little. The loss at 100 words therefore extends to windows containing at least one selected hexamer.\par
+The advantage of a broader vocabulary was already apparent when training and evaluation used human ENCODE. Thus, changing annotation resource is unnecessary for the loss associated with truncation to appear. Excluding windows without a top-100 hexamer from both endpoint evaluations had the largest effect in human ENCODE. Removing 16 of 2,800 windows reduced the estimated gain from 0.0343 to 0.0332 (Table~\ref{tab:robust}). The loss at 100 words therefore extends to windows containing at least one selected hexamer.\par
 The gain persisted across all six variants, yet the isolated hexamer branch had a higher full-vocabulary mean than the combined classifier in every cohort. Frozen DNABERT features also yielded higher AUROC throughout. Together these findings support a distinction between the information retained by a vocabulary and the value of a particular fusion rule. Because changing vocabulary also changes the singular vectors and graph connectivity, the gain describes the complete representation procedure.\par
+\Needspace{4\baselineskip}
 \subsection{What remains at equal GC content}
 GC count was a strong comparator, particularly in mouse FANTOM5. In human FANTOM5 the ordering depended on the checkpoint. Such comparisons cannot assign a fraction of AUROC to base composition. They show how much discrimination a single readily measured property can achieve under each labelling scheme.\par
 Equal-GC comparisons address a narrower question. Their weighting favours counts at which both classes are abundant, even though most windows participate. At a fixed total count, the relative frequencies of G and C, their arrangement and other compositional features can still vary. The observed human gains warrant investigation of these properties. The mouse intervals leave substantial uncertainty about their contribution.\par
+\Needspace{4\baselineskip}
 \subsection{How annotation and sampling shape the comparison}
 ENCODE negatives were proximal enhancer-like elements, whereas the FANTOM5 atlas admitted enhancers without a matched proximity constraint. Distance to a transcription start site also contributes to ENCODE class definitions \cite{encode,registry}. The classifier receives sequence alone, but local sequence composition may correlate with proximity. Resource contrasts consequently combine assay and genomic context.\par
 Requiring a named transcript may enrich the FANTOM5 positives for well-annotated promoters. Preferential inclusion of CpG-rich promoters could contribute to the separation in human FANTOM5 \cite{colbran}. The present data cannot distinguish this explanation from differences in the enhancer populations. Reversing sampling priority tests overlap exclusions while leaving both sources of selection intact.\par
-\clearpage
+\Needspace{4\baselineskip}
 \subsection{Limits of inference}
 Mouse ENCODE was the only evaluation domain represented in the adaptation sample. Even without a target label loss, adaptation gave the model access to features from that domain. Before alignment, the 4,096-word gains were 0.0332, 0.0595, 0.0418 and 0.0230 in HE, HF, ME and MF. Their direction persisted after adaptation. The change across checkpoints also includes additional optimisation, so this comparison cannot establish the effect of alignment in isolation.\par
 The small teacher effects illustrate why uncertainty should be interpreted at the level of the design. Paired block intervals account for variation in the evaluation regions. They do not capture retraining on different chromosomes. Even a positive interval for an AUROC change of a few thousandths provides limited evidence of practical benefit. Five initialisations share a source split, one vocabulary ranking and fixed graph operators. The 24 orders similarly probe one sampling decision within this split.\par
 Chromosome numbers do not identify matched orthologous regions across species. Exact duplicate exclusion leaves possible sequence homology, and pretrained encoders may have encountered test sequences during pretraining \cite{genomics}. Precision also depends on prevalence \cite{saito}. Estimates from balanced cohorts should therefore be interpreted within this evaluation design.\par
+\Needspace{4\baselineskip}
 \subsection{Implications for comparative evaluation}
 Reporting the composition-only score alongside a sequence model changes the interpretation of an apparently strong AUROC. In mouse FANTOM5, vocabulary expansion improved ranking, but a count of G and C bases still ranked pairs more accurately than the full model. In human FANTOM5, the distinction emerged within equal-GC pairs, where that count cannot order the two windows. Reporting both comparisons makes clear which question a classifier answers.\par
+\Needspace{4\baselineskip}
 \section{Conclusions}
 Expanding the hexamer vocabulary improved promoter–enhancer ranking across the four cohorts and all tested sampling orders. The gain was not consistently larger on FANTOM5, and combining the branches conferred no clear advantage over the isolated hexamer branch. Within equal-GC pairs, gains remained detectable in the human cohorts after excluding windows without a selected hexamer. The corresponding mouse estimates remain inconclusive.\par
-\clearpage
+\Needspace{4\baselineskip}
 \section*{Appendix A. Sensitivity to sampling priority}
 We held the within-pool shuffle fixed and permuted only the four evaluation cohorts. The priority rule rejects a later window if its span intersects a previously selected one. All 24 permutations reproduced the original training, validation, selector and adaptation subsets. They yielded four distinct sets of evaluation windows, each reached by six permutations (Table~\ref{tab:order}).\par
-\par\medskip\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \captionsetup{position=top}\captionof{table}{Vocabulary gains under all evaluation priorities}\label{tab:order}
 \small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
@@ -422,7 +444,7 @@ F & F & 0.0329 & 0.0520 & 0.0359 & 0.0306\\
 \bottomrule\end{tabular*}\par\footnotesize E denotes ENCODE priority and F denotes FANTOM5 priority within a species. Each cell reports mean AUROC at 4,096 words minus mean AUROC at 100 words across five initialisations.
 \end{minipage}\par\medskip
 Giving FANTOM5 priority in both species replaced 101 human ENCODE windows, 102 human FANTOM5 windows and 162 windows in each mouse cohort. Each cohort retained 1,400 windows per class. We computed representations for the revised samples against the original training data and applied the ten stored endpoint classifiers. On shared rows, absolute differences in predicted probabilities were below 0.000001.\par
-\par\medskip\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \captionsetup{position=top}\captionof{table}{Resource contrasts and interaction by sampling priority}\label{tab:orderci}
 \small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}\toprule
@@ -444,10 +466,10 @@ Interaction & FF & $-$0.0244 & $-$0.0554 & 0.0071\\
 \bottomrule\end{tabular*}\par\footnotesize The first and second letters give human and mouse priority, respectively. Each interval uses 2,000 draws within that design. Reordering changes the occupied blocks and may slightly change Monte Carlo limits for an unchanged point estimate.
 \end{minipage}\par\medskip
 Under reversed priority, the human resource contrast was 0.0191 and the mouse contrast was $-$0.0053. All resource and interaction intervals included zero (Table~\ref{tab:orderci}). All four designs draw from the same candidate pools.\par
-\clearpage
+\Needspace{4\baselineskip}
 \section*{Appendix B. Coverage and matched comparisons}
 For each sequence we recorded the smallest rank among its 195 overlapping hexamers. A window lacked a representation in a vocabulary of size m when this rank exceeded m. This criterion concerns the selected count vector before normalisation and graph aggregation (Table~\ref{tab:zeros}).\par
-\par\medskip\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \captionsetup{position=top}\captionof{table}{Windows containing no selected hexamer}\label{tab:zeros}
 \footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
@@ -464,7 +486,7 @@ MF & 32 & 0 & 0 & 0 & 0 & 0\\
 \bottomrule\end{tabular*}\par\footnotesize Column headings indicate vocabulary size under the source ranking. A zero row has no retained hexamer before scaling. Neighbour averaging and centring can still yield nonzero classifier inputs.
 \end{minipage}\par\medskip
 Of the 11,200 evaluation windows, 92 contained none of the 100 highest-ranked hexamers. We excluded these windows from both endpoint evaluations, retaining the original fitted parameters. The second analysis also required equality of GC count between the positive and negative member of each pair. Table~\ref{tab:robust} reports the two restrictions separately.\par
-\par\medskip\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \captionsetup{position=top}\captionof{table}{Sensitivity to representation coverage and exact GC matching}\label{tab:robust}
 \small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
@@ -481,10 +503,10 @@ MF & Both & 21,572 & 0.0096 & $-$0.0211 & 0.0390\\
 \bottomrule\end{tabular*}\par\footnotesize Nonzero counts windows with a retained top-100 hexamer and reports AUROC gains. Both counts equal-GC pairs among those windows and reports concordance gains. Both models use identical evaluation observations within a row.
 \end{minipage}\par\medskip
 Before excluding zero rows, 2,719 HE, 2,519 HF, 2,737 ME and 2,474 MF windows participated in at least one matched pair. We resampled genomic blocks and multiplied block multiplicities for the two windows in each pair. This procedure preserves repeated contributions from the same window. Training still included all 10,000 source windows.\par
-\clearpage
+\Needspace{4\baselineskip}
 \section*{Appendix C. Paired classifier comparisons}
 We used the same resampled windows for both sides of each contrast. For graph and convolutional models, we computed AUROC separately for each seed and averaged the resulting scores within each draw. Single-fit comparators retained the same prediction vector throughout. Table~\ref{tab:fixed} gives the differences before rounding the component scores.\par
-\par\medskip\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \captionsetup{position=top}\captionof{table}{Paired AUROC contrasts at 4,096 words}\label{tab:fixed}
 \footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
@@ -517,10 +539,10 @@ Tuned DNABERT $-$ R2 & MF & 0.03760 & 0.02625 & 0.04882\\
 \end{minipage}\par\medskip
 R2 had a positive advantage over GC count only in human ENCODE with an interval excluding zero. In mouse FANTOM5 the interval favoured GC count. In the other two cohorts, the data support a range of small positive and negative differences. Formal equivalence would require a specified margin.\par
 For human FANTOM5, GC minus R2 changed from $-$0.0073 (95\% interval $-$0.0193 to 0.0045) at epoch 20 to 0.0034 at epoch 30. S1 provides all paired estimates, including the earlier checkpoints and all eight alternative classifiers.\par
-\clearpage
+\Needspace{4\baselineskip}
 \section*{Appendix D. Feature selection and computational reproducibility}
 The selection comparison uses a common budget of 100 hexamers. For the random control, the seed specifies both the subset and the initialisation. We paired the seed-specific predictions with those of the source ranking before averaging the contrasts over the five fits (Table~\ref{tab:selectci}).\par
-\par\medskip\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \captionsetup{position=top}\captionof{table}{Paired AUROC contrasts at 100 words}\label{tab:selectci}
 \footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
@@ -541,7 +563,7 @@ Source $-$ target & ME & 0.03125 & 0.01299 & 0.04804\\
 Source $-$ target & MF & $-$0.00512 & $-$0.02312 & 0.01293\\
 \bottomrule\end{tabular*}\par\footnotesize Positive estimates favour the source ranking. The target ranking uses labels from the human FANTOM5 selector. Random subsets vary across the five initialisations.
 \end{minipage}\par\medskip
-\par\medskip\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \captionsetup{position=top}\captionof{table}{Accounting for fitted states and replay checks}\label{tab:inventory}
 \small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}\toprule
@@ -555,21 +577,25 @@ Partial fine-tuning & 2 encoders $\times$ 1 fit & 2 & 0\\
 Total & 4 cohorts per state & 283 & 265\\
 \bottomrule\end{tabular*}\par\footnotesize The 13 vocabulary-specific logistic fits include the full TF–IDF comparator. The other three fits use mean vectors or frozen encoder representations. Replay counts refer to logit regeneration from stored parameters.
 \end{minipage}\par\medskip
-The 60 complete trajectories comprise 30 fits at six vocabulary sizes, 15 fits for three alternative selection rules and 15 fits with other neighbour weights. Table~\ref{tab:inventory} distinguishes saved states from independent training trajectories. The replay criterion was a maximum absolute logit error below 0.00001.\par
-Analysis used Python 3.12, NumPy 2.5.5, scikit-learn 1.10.0 and PyTorch 2.16.0 on CPU. Partial encoder tuning used PyTorch 2.9.1 with CUDA 12.8 and Transformers 4.57.3. S1 includes dependency lists, input hashes, encoder revisions and analysis scripts.\par
-\clearpage
+The 60 complete trajectories comprise 30 fits at six vocabulary sizes, 15 fits for three alternative selection rules and 15 fits with other neighbour weights. Table~\ref{tab:inventory} distinguishes saved states from independent training trajectories. We compared the logits regenerated from each of the 265 graph and convolutional checkpoints with the archived logits. The maximum absolute difference was zero, below the replay threshold of 0.00001.\par
+We used separate CPU and GPU environments. Graph and convolutional models ran on CPU with Python 3.12, NumPy 2.5.5, scikit-learn 1.10.0 and PyTorch 2.16.0+cpu. Partial encoder tuning ran on GPU with PyTorch 2.9.1+cu128, CUDA 12.8 and Transformers 4.57.3. S1 includes dependency lists, input hashes, encoder revisions and analysis scripts.\par
+\Needspace{4\baselineskip}
 \section*{Abbreviations}
-AUROC, area under the receiver operating characteristic curve. CAGE, cap analysis of gene expression. ENCODE, Encyclopedia of DNA Elements. FANTOM5, Functional Annotation of the Mammalian Genome 5. GC, guanine and cytosine. MCC, Matthews correlation coefficient.\par
+AUROC, area under the receiver operating characteristic curve. CAGE, cap analysis of gene expression. ENCODE, Encyclopedia of DNA Elements. FANTOM5, Functional Annotation of the Mammalian Genome 5. GC, guanine and cytosine. MCC, Matthews correlation coefficient. R2, second revision of the HiRegGraph-X classifier. TSS, transcription start site.\par
+\Needspace{4\baselineskip}
 \section*{Competing interests}
 The author declares no competing interests.\par
+\Needspace{4\baselineskip}
 \section*{Author contributions and funding}
 Pham Trong Huynh is the sole author and takes responsibility for the study and manuscript. The study received no external funding.\par
+\Needspace{4\baselineskip}
 \section*{Acknowledgements}
 The author thanks the ENCODE and FANTOM consortia for making their data available.\par
+\Needspace{4\baselineskip}
 \section*{Data and code availability}
-Release v2.1 contains the annotated windows, code and results (S1), all 283 prediction sets (S2) and fitted checkpoints. The additional analyses include the sampling permutations, coverage checks and paired comparisons. The archived predictions permit reanalysis without model training.\par
+The public GitHub release v2.1 provides the annotated windows, code and results (S1), all 283 prediction sets (S2) and fitted checkpoints. The additional analyses include the sampling permutations, coverage checks and paired comparisons. The archived predictions permit reanalysis without model training. The main branch provides the current manuscript and its typesetting code.\par
 {\small\color{ink}\url{https://github.com/ptronghuynh/HiRegGraph-X/releases/tag/v2.1}}\par
-\begingroup\fontsize{10.5}{12.6}\selectfont\begin{thebibliography}{99}\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}\interlinepenalty=10000
+\Needspace{5\baselineskip}\begingroup\fontsize{11}{13.2}\selectfont\begin{thebibliography}{99}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\interlinepenalty=10000
 \bibitem{encode} The ENCODE Project Consortium. Expanded encyclopaedias of DNA elements in the human and mouse genomes. Nature. 2020. Vol. 583, 699–710. DOI~\href{https://doi.org/10.1038/s41586-020-2493-4}{\nolinkurl{10.1038/s41586-020-2493-4}}
 \bibitem{ecorr} The ENCODE Project Consortium. Author Correction: Expanded encyclopaedias of DNA elements in the human and mouse genomes. Nature. 2022. Vol. 605, E3. DOI~\href{https://doi.org/10.1038/s41586-021-04226-3}{\nolinkurl{10.1038/s41586-021-04226-3}}
 \bibitem{registry} Moore JE, Pratt HE, Fan K, et al. An expanded registry of candidate cis-regulatory elements. Nature. 2026. DOI~\href{https://doi.org/10.1038/s41586-025-09909-9}{\nolinkurl{10.1038/s41586-025-09909-9}}

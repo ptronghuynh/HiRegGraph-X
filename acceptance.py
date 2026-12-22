@@ -10,6 +10,9 @@ with TemporaryDirectory(dir='.') as tmp:
             assert hashlib.file_digest(fp,'sha256').hexdigest() == checks[part],part
         with ZipFile(part) as archive:
             archive.extractall(tmp)
+    # Keep the v2.1 numerical inputs and render the current manuscript.
+    for name in ('publish.py', 'manuscript.txt'):
+        (Path(tmp)/name).write_bytes(Path(name).read_bytes())
     for script in ['scores.py','composition.py','matched_ci.py','intervals.py','additional.py','sensitivity/contrasts.py','sensitivity/joint.py','publish.py']:
         subprocess.run([sys.executable,script],cwd=tmp,check=True)
     for f in ['sensitivity/paired.csv','sensitivity/zeros.csv','sensitivity/joint_gc_nonzero.csv','sensitivity/sensitivity.csv','metrics.csv','bootstrap.csv','matched_ci.csv','composition.csv','tables/sweep.csv','tables/ablation.csv','tables/baselines.csv','tables/alpha.csv','tables/controls.csv','tables/phases.csv']:

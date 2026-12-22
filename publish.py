@@ -21,11 +21,11 @@ def init():
 def p(x,size=11.5,bold=False,center=False):
  v=doc.add_paragraph();v.alignment=1 if center else 0
  for y in re.split(r'((?:Introduction|Methods|Results|Conclusion)\. )',x):
-    if re.search('φ[sw]|[ᵢⱼ]',y):
-        for piece in re.split('(φ[sw]|cᵢⱼ|dⱼ|pᵢ|pⱼ)',y):
-            if re.fullmatch('φ[sw]|cᵢⱼ|dⱼ|pᵢ|pⱼ',piece):
+    if re.search('φ[sw]|[ᵢⱼ]|C_GC',y):
+        for piece in re.split('(φ[sw]|cᵢⱼ|dⱼ|pᵢ|pⱼ|C_GC)',y):
+            if re.fullmatch('φ[sw]|cᵢⱼ|dⱼ|pᵢ|pⱼ|C_GC',piece):
                 r=v.add_run(piece[0]);r.italic=True;r.font.size=Pt(size)
-                r=v.add_run(piece[1:].replace('ᵢ','i').replace('ⱼ','j'));r.italic=True;r.font.subscript=True;r.font.size=Pt(size)
+                r=v.add_run(piece[1:].lstrip('_').replace('ᵢ','i').replace('ⱼ','j'));r.italic=True;r.font.subscript=True;r.font.size=Pt(size)
             else:
                 r=v.add_run(piece);r.font.size=Pt(size)
         continue
@@ -108,7 +108,7 @@ caps={
 'seeds':'Within-seed changes in AUROC. Each symbol represents one initialisation. Lines connect the smallest and largest changes within a cohort. Vertical offsets separate overlapping observations.',
 'curves':'Ranking curves at 4,096 words. Curves average five runs after interpolation on a common grid. The dashed reference lines show random ranking at the observed class balance. AUROC and average precision were calculated before interpolation and averaging.',
 'ablation':'AUROC gains over the corresponding 100-word variant. Both panels use the same colour scale. Darker shading indicates larger gains.',
-'gc':'Distribution of total GC counts in 200-base windows. Each point shows the percentage of its class in a bin of five consecutive GC counts. Blue solid lines indicate promoters and orange dashed lines indicate enhancers.',
+'gc':'Distribution of total GC counts in 200-base windows. Each point shows the percentage of its class in a bin of five consecutive GC counts.',
 'matched':'Change in concordance from 100 to 4,096 words. Circles show AUROC gains across all pairs. Squares show gains among pairs with equal GC counts. Bars denote paired 95% genomic block intervals. The dotted line marks zero.',
 'modeldiff':'AUROC difference relative to full-vocabulary R2 (comparator minus R2). Values to the right of zero favour the comparator. Symbols distinguish cohorts. Horizontal bars show paired 95% genomic block intervals.',
 'validation':'Human ENCODE validation scores from three vocabulary settings. Bars indicate one sample standard deviation over five seeds. The last observation uses the same endpoint as the main results.'}
@@ -132,6 +132,11 @@ for z in cells:
     args['dword'+z]=fmt(pairdf.loc[('word',z),'estimate'])
     args['j'+z]=fmt(jointdf.loc[z,'matched_gain_after'])
     args['g20'+z]=fmt(pairdf.loc[('gain20',z),'estimate'])
+args['heDrop']=format(pairdf.loc[('source-oracle100','HE'),'estimate'],'.5f')
+args['meDrop']=format(pairdf.loc[('source-oracle100','ME'),'estimate'],'.5f')
+args['heEmpty']=nr(zerodf.loc['HE','100'])
+args['heNonzero']=fmt(pairdf.loc[('nonzero','HE'),'estimate'])
+assert max(cells,key=lambda ds:abs(pairdf.loc[('nonzero',ds),'estimate']-pairdf.loc[('full-small',ds),'estimate']))=='HE'
 args['rnglo']=fmt(orderdf.xs('interaction',level=2).estimate.min())
 args['rnghi']=fmt(orderdf.xs('interaction',level=2).estimate.max())
 args['hrev']=fmt(orderdf.loc[('F','F','human_F-E'),'estimate'])
@@ -183,7 +188,7 @@ def refs(t,lt):
     return label+' '+('('+number+')' if tag=='EQ' else number)
  return re.sub(r'(FIG|TAB|EQ|CITE)\[([\w,]+)\]',expand,t)
 def tx(t):
- return tex(t).replace('cᵢⱼ',r'$c_{ij}$').replace('dⱼ',r'$d_j$').replace('pᵢ',r'$p_i$').replace('pⱼ',r'$p_j$').replace('φs',r'$\phi_s$').replace('φw',r'$\phi_w$').replace('±',r'$\pm$').replace('Ω',r'$\Omega$').replace('Δ',r'$\Delta$').replace('ℓ',r'$\ell$')
+ return tex(t).replace(r'C\_GC',r'$C_{\mathrm{GC}}$').replace('cᵢⱼ',r'$c_{ij}$').replace('dⱼ',r'$d_j$').replace('pᵢ',r'$p_i$').replace('pⱼ',r'$p_j$').replace('φs',r'$\phi_s$').replace('φw',r'$\phi_w$').replace('±',r'$\pm$').replace('Ω',r'$\Omega$').replace('Δ',r'$\Delta$').replace('ℓ',r'$\ell$')
 def wordmath(key):
  path=Path('equations')/(key+'.xml')
  xsl=Path(r'C:\Program Files (x86)\Microsoft Office\root\Office16\MML2OMML.XSL')
@@ -199,7 +204,13 @@ init()
 sec=doc.sections[0]
 sec.top_margin=sec.bottom_margin=Cm(2.15)
 doc.styles['Normal'].paragraph_format.alignment=3
+ls=doc.styles['Line Number'] if 'Line Number' in doc.styles else doc.styles.add_style('Line Number',2)
+ls.font.name='Arial';ls.font.size=Pt(8);ls.font.color.rgb=RGBColor.from_string('47636D')
 sec.different_first_page_header_footer=True
+ln=OxmlElement('w:lnNumType')
+for key,value in [('countBy','1'),('start','0'),('restart','continuous'),('distance','230')]:
+    ln.set(qn('w:'+key),value)
+sec._sectPr.insert_element_before(ln,'w:pgNumType','w:cols','w:titlePg','w:docGrid')
 head=sec.header.paragraphs[0];head.alignment=0
 r0=head.add_run('PHAM TRONG HUYNH     /     HEXAMER VOCABULARY AND BASE COMPOSITION');r0.font.name='Arial';r0.font.size=Pt(8);r0.font.color.rgb=RGBColor.from_string('42616D')
 foot=sec.footer.paragraphs[0];foot.alignment=1
@@ -210,7 +221,11 @@ latex=[r'''\ifdefined\pdfminorversion\pdfminorversion=7\relax\fi
 \documentclass[12pt,a4paper]{article}
 \usepackage[margin=23mm,headheight=16pt,headsep=7mm,footskip=12mm]{geometry}
 \usepackage{amsmath,amssymb,mathptmx,graphicx,booktabs,caption,xcolor,fancyhdr,microtype,titlesec}
+\usepackage{setspace,needspace}
+\usepackage[running]{lineno}
 \usepackage[hidelinks]{hyperref}
+\renewcommand{\linenumberfont}{\normalfont\sffamily\scriptsize\color{ruleink}}
+\setlength{\linenumbersep}{10pt}
 \urlstyle{same}\hypersetup{pdfauthor={Pham Trong Huynh}}
 \definecolor{ink}{HTML}{153E4C}
 \definecolor{ruleink}{HTML}{47636D}
@@ -224,11 +239,11 @@ latex=[r'''\ifdefined\pdfminorversion\pdfminorversion=7\relax\fi
 \titlespacing*{\subsection}{0pt}{7pt}{4pt}
 \captionsetup{hypcap=false,font=small,labelfont={bf,color=ink},labelsep=period,justification=justified,singlelinecheck=false,skip=6pt}
 \setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
-\linespread{1.045}\emergencystretch=2em
+\emergencystretch=2em\clubpenalty=6000\widowpenalty=6000
 \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
 \raggedbottom
 \begin{document}\thispagestyle{empty}
-\begin{center}{\LARGE\bfseries ''',tx(title),r'}\par \vspace{3pt}{\large '+author+r'}\par {\small '+r'\\'.join(map(tx,aff))+r'}\end{center}']
+\begin{center}{\LARGE\bfseries ''',tx(title),r'}\par \vspace{3pt}{\large '+author+r'}\par {\small '+r'\\'.join(map(tx,aff))+r'}\end{center}',r'\doublespacing\linenumbers']
 def wpara(t,size=11.5,bold=False,just=True):
  para=p(t,size,bold);para.alignment=3 if just else 0
  para.paragraph_format.widow_control=True
@@ -244,7 +259,7 @@ def write_table(k):
  sz=9.5 if k in ('fixed','inventory','selectci','sweep','ablation','metrics','graphs') else 10
  pad=2.3 if len(rows)>11 else 3.2
  texsize='\\small' if len(widths)<7 and k not in ('sweep','fixed','selectci') else '\\footnotesize'
- latex.extend([r'\par\medskip\noindent\begin{minipage}{\linewidth}',r'\captionsetup{position=top}\captionof{table}{'+tx(cap)+r'}\label{tab:'+k+r'}',texsize+r'\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}',r'\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}'+types+r'@{}}\toprule'])
+ latex.extend([r'\par\medskip\noindent\begin{minipage}{\linewidth}\singlespacing',r'\captionsetup{position=top}\captionof{table}{'+tx(cap)+r'}\label{tab:'+k+r'}',texsize+r'\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}',r'\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}'+types+r'@{}}\toprule'])
  for i,row in enumerate(rows):
     tr=t0.add_row();tr._tr.get_or_add_trPr().append(OxmlElement('w:cantSplit'))
     if i==0:tr._tr.get_or_add_trPr().append(OxmlElement('w:tblHeader'))
@@ -266,12 +281,12 @@ def write_fig(k):
  doc.add_picture(img+'.png',width=Cm(width*16.35))
  v0=doc.paragraphs[-1];v0.alignment=1;v0.paragraph_format.keep_with_next=True
  cp=wpara(f'Figure {figs.index(k)+1}. '+caps[k],10.5);cp.paragraph_format.space_after=Pt(8)
- latex.extend([r'\par\smallskip\noindent\begin{minipage}{\linewidth}',r'\makebox[\linewidth][c]{\includegraphics[width='+str(width)+r'\linewidth]{'+img+r'.pdf}}',r'\captionof{figure}{'+tx(caps[k])+r'}\label{fig:'+k+r'}\end{minipage}\par\smallskip'])
+ latex.extend([r'\par\smallskip\noindent\begin{minipage}{\linewidth}\singlespacing',r'\makebox[\linewidth][c]{\includegraphics[width='+str(width)+r'\linewidth]{'+img+r'.pdf}}',r'\captionof{figure}{'+tx(caps[k])+r'}\label{fig:'+k+r'}\end{minipage}\par\smallskip'])
 section=subsection=num=0;references=False
 for line in lines:
  if not line:continue
  if line=='%':
-    latex.append(r'\clearpage');doc.add_page_break()
+    continue
  elif line.startswith('#'):
     heading=line.lstrip('#');level=line.count('#')
     number=''
@@ -280,15 +295,21 @@ for line in lines:
         if level==1:section+=1;subsection=0;number=str(section)
         else:subsection+=1;number=f'{section}.{subsection}'
     references=heading=='References'
+    if heading in ['Introduction']:
+        latex.append(r'\clearpage')
+    if heading not in ['Abstract','Introduction','References']:latex.append(r'\Needspace{4\baselineskip}')
     if not references:latex.append(('\\section' if level==1 else '\\subsection')+('' if numbered else '*')+'{'+tx(heading)+'}')
     hp=doc.add_heading((number+'  ' if number else '')+heading,level)
     hp.alignment=0
-    if references:latex.append(r'\begingroup\fontsize{10.5}{12.6}\selectfont\begin{thebibliography}{99}\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}\interlinepenalty=10000')
+    hp.paragraph_format.page_break_before=heading in ['Introduction']
+    hp.paragraph_format.keep_with_next=True
+    if references:latex.append(r'\Needspace{5\baselineskip}\begingroup\fontsize{11}{13.2}\selectfont\begin{thebibliography}{99}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\interlinepenalty=10000')
  elif line.startswith('@'):write_table(line[1:])
  elif line.startswith('!'):write_fig(line[1:])
  elif line.startswith('='):
     num+=1;key=line[1:]
-    latex.append(r'\begin{equation}'+eqs[key]+r'\label{eq:'+key+r'}\end{equation}')
+    latex.append(r'\nopagebreak[3]\begin{equation}'+eqs[key]+r'\label{eq:'+key+r'}\end{equation}')
+    if doc.paragraphs:doc.paragraphs[-1].paragraph_format.keep_with_next=True
     pp=doc.add_paragraph();pp.alignment=1;pp.paragraph_format.space_after=Pt(7)
     mobj=wordmath(key);expr=mobj if mobj.tag==qn('m:oMath') else mobj.find('.//'+qn('m:oMath'))
     pp._p.append(expr);pp.add_run('     ('+str(num)+')').font.size=Pt(10)
@@ -304,6 +325,7 @@ for line in lines:
         continue
     v0=line.strip('*')
     para=wpara(refs(v0,False),10 if references else 11 if line.startswith('*') else 11.5,line.startswith('*'),not line.startswith('*'))
+    para.paragraph_format.line_spacing=2.0
     if references:
         para.paragraph_format.left_indent=Cm(.62);para.paragraph_format.first_line_indent=Cm(-.62)
         para.paragraph_format.space_after=Pt(3)
@@ -319,7 +341,7 @@ for i,(key,row) in enumerate(bib.items(),1):
     latex.append(r'\bibitem{'+key+'} '+tx(entry)+r' DOI~\href{'+url+r'}{\nolinkurl{'+doi+'}}')
     pp=wpara('['+str(i)+'] '+entry+' DOI ',10.5,False,False)
     pf=pp.paragraph_format
-    pf.keep_together=True;pf.left_indent=Cm(.78);pf.first_line_indent=Cm(-.78);pf.space_after=Pt(4)
+    pf.line_spacing=2.0;pf.keep_together=True;pf.left_indent=Cm(.78);pf.first_line_indent=Cm(-.78);pf.space_after=Pt(4)
     link=OxmlElement('w:hyperlink')
     link.set(qn('r:id'),pp.part.relate_to(url,RT.HYPERLINK,is_external=True))
     rr=pp.add_run(doi);rr.font.size=Pt(10.5);rr.font.color.rgb=RGBColor.from_string('165369')
