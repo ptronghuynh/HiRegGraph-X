@@ -1,0 +1,84 @@
+{
+  "DOI": "10.1137/090771806",
+  "title": [
+    "Finding Structure with Randomness: Probabilistic Algorithms for Constructing Approximate Matrix Decompositions"
+  ],
+  "author": [
+    {
+      "given": "N.",
+      "family": "Halko",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "P. G.",
+      "family": "Martinsson",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "J. A.",
+      "family": "Tropp",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "publisher": "Society for Industrial & Applied Mathematics (SIAM)",
+  "container-title": [
+    "SIAM Review"
+  ],
+  "short-container-title": [
+    "SIAM Rev."
+  ],
+  "volume": "53",
+  "issue": "2",
+  "page": "217-288",
+  "published": {
+    "date-parts": [
+      [
+        2011,
+        1
+      ]
+    ]
+  },
+  "published-print": {
+    "date-parts": [
+      [
+        2011,
+        1
+      ]
+    ]
+  },
+  "published-online": {
+    "date-parts": [
+      [
+        2011,
+        5,
+        5
+      ]
+    ]
+  },
+  "type": "journal-article",
+  "article-number": null,
+  "URL": "https://doi.org/10.1137/090771806",
+  "relation": {},
+  "update-to": null
+}

@@ -1,0 +1,141 @@
+{
+  "DOI": "10.1371/journal.pone.0118432",
+  "title": [
+    "The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets"
+  ],
+  "author": [
+    {
+      "given": "Takaya",
+      "family": "Saito",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Marc",
+      "family": "Rehmsmeier",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "publisher": "Public Library of Science (PLoS)",
+  "container-title": [
+    "PLOS ONE"
+  ],
+  "short-container-title": [
+    "PLoS ONE"
+  ],
+  "volume": "10",
+  "issue": "3",
+  "page": "e0118432",
+  "published": {
+    "date-parts": [
+      [
+        2015,
+        3,
+        4
+      ]
+    ]
+  },
+  "published-print": null,
+  "published-online": {
+    "date-parts": [
+      [
+        2015,
+        3,
+        4
+      ]
+    ]
+  },
+  "type": "journal-article",
+  "article-number": null,
+  "URL": "https://doi.org/10.1371/journal.pone.0118432",
+  "relation": {
+    "has-review": [
+      {
+        "id-type": "doi",
+        "id": "10.3410/f.725375858.793530299",
+        "asserted-by": "object"
+      }
+    ],
+    "has-part": [
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pone.0118432.g001",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pone.0118432.g002",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pone.0118432.g003",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pone.0118432.g004",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pone.0118432.g005",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pone.0118432.g006",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pone.0118432.g007",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pone.0118432.t001",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pone.0118432.t002",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pone.0118432.t003",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pone.0118432.t004",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pone.0118432.t005",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pone.0118432.s001",
+        "asserted-by": "subject"
+      }
+    ]
+  },
+  "update-to": null
+}

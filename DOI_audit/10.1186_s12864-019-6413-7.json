@@ -1,0 +1,77 @@
+{
+  "DOI": "10.1186/s12864-019-6413-7",
+  "title": [
+    "The advantages of the Matthews correlation coefficient (MCC) over F1 score and accuracy in binary classification evaluation"
+  ],
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0000-0001-9655-7142",
+      "authenticated-orcid": false,
+      "given": "Davide",
+      "family": "Chicco",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-2705-5728",
+      "authenticated-orcid": false,
+      "given": "Giuseppe",
+      "family": "Jurman",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "publisher": "Springer Science and Business Media LLC",
+  "container-title": [
+    "BMC Genomics"
+  ],
+  "short-container-title": [
+    "BMC Genomics"
+  ],
+  "volume": "21",
+  "issue": "1",
+  "page": null,
+  "published": {
+    "date-parts": [
+      [
+        2020,
+        1,
+        2
+      ]
+    ]
+  },
+  "published-print": {
+    "date-parts": [
+      [
+        2020,
+        12
+      ]
+    ]
+  },
+  "published-online": {
+    "date-parts": [
+      [
+        2020,
+        1,
+        2
+      ]
+    ]
+  },
+  "type": "journal-article",
+  "article-number": "6",
+  "URL": "https://doi.org/10.1186/s12864-019-6413-7",
+  "relation": {},
+  "update-to": null
+}

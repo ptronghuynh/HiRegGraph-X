@@ -1,0 +1,64 @@
+{
+  "DOI": "10.1016/j.ipm.2009.03.002",
+  "title": [
+    "A systematic analysis of performance measures for classification tasks"
+  ],
+  "author": [
+    {
+      "given": "Marina",
+      "family": "Sokolova",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Guy",
+      "family": "Lapalme",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "publisher": "Elsevier BV",
+  "container-title": [
+    "Information Processing &amp; Management"
+  ],
+  "short-container-title": [
+    "Information Processing &amp; Management"
+  ],
+  "volume": "45",
+  "issue": "4",
+  "page": "427-437",
+  "published": {
+    "date-parts": [
+      [
+        2009,
+        7
+      ]
+    ]
+  },
+  "published-print": {
+    "date-parts": [
+      [
+        2009,
+        7
+      ]
+    ]
+  },
+  "published-online": null,
+  "type": "journal-article",
+  "article-number": null,
+  "URL": "https://doi.org/10.1016/j.ipm.2009.03.002",
+  "relation": {},
+  "update-to": null
+}

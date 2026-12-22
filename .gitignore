@@ -1,0 +1,13 @@
+*.zip
+*.pt
+*.npy
+*.aux
+*.out
+__pycache__/
+.venv/
+.gpu/
+runs/
+cuda_chunk/
+*.bin
+*.docx
+~$*

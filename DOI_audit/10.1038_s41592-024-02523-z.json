@@ -1,0 +1,252 @@
+{
+  "DOI": "10.1038/s41592-024-02523-z",
+  "title": [
+    "Nucleotide Transformer: building and evaluating robust foundation models for human genomics"
+  ],
+  "author": [
+    {
+      "given": "Hugo",
+      "family": "Dalla-Torre",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Liam",
+      "family": "Gonzalez",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Javier",
+      "family": "Mendoza-Revilla",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Nicolas",
+      "family": "Lopez Carranza",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Adam Henryk",
+      "family": "Grzywaczewski",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Francesco",
+      "family": "Oteri",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0003-4650-6181",
+      "authenticated-orcid": false,
+      "given": "Christian",
+      "family": "Dallago",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Evan",
+      "family": "Trop",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-6084-6775",
+      "authenticated-orcid": false,
+      "given": "Bernardo P.",
+      "family": "de Almeida",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Hassan",
+      "family": "Sirelkhatim",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Guillaume",
+      "family": "Richard",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-2022-6766",
+      "authenticated-orcid": false,
+      "given": "Marcin",
+      "family": "Skwark",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Karim",
+      "family": "Beguir",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0009-0008-6975-8027",
+      "authenticated-orcid": false,
+      "given": "Marie",
+      "family": "Lopez",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-5227-6194",
+      "authenticated-orcid": false,
+      "given": "Thomas",
+      "family": "Pierrot",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "publisher": "Springer Science and Business Media LLC",
+  "container-title": [
+    "Nature Methods"
+  ],
+  "short-container-title": [
+    "Nat Methods"
+  ],
+  "volume": "22",
+  "issue": "2",
+  "page": "287-297",
+  "published": {
+    "date-parts": [
+      [
+        2024,
+        11,
+        28
+      ]
+    ]
+  },
+  "published-print": {
+    "date-parts": [
+      [
+        2025,
+        2
+      ]
+    ]
+  },
+  "published-online": {
+    "date-parts": [
+      [
+        2024,
+        11,
+        28
+      ]
+    ]
+  },
+  "type": "journal-article",
+  "article-number": null,
+  "URL": "https://doi.org/10.1038/s41592-024-02523-z",
+  "relation": {
+    "has-preprint": [
+      {
+        "id-type": "doi",
+        "id": "10.1101/2023.01.11.523679",
+        "asserted-by": "object"
+      },
+      {
+        "id-type": "doi",
+        "id": "10.21203/rs.3.rs-2644486/v1",
+        "asserted-by": "object"
+      }
+    ]
+  },
+  "update-to": null
+}

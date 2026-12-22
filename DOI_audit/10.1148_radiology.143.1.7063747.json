@@ -1,0 +1,64 @@
+{
+  "DOI": "10.1148/radiology.143.1.7063747",
+  "title": [
+    "The meaning and use of the area under a receiver operating characteristic (ROC) curve."
+  ],
+  "author": [
+    {
+      "given": "J A",
+      "family": "Hanley",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "B J",
+      "family": "McNeil",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "publisher": "Radiological Society of North America (RSNA)",
+  "container-title": [
+    "Radiology"
+  ],
+  "short-container-title": [
+    "Radiology"
+  ],
+  "volume": "143",
+  "issue": "1",
+  "page": "29-36",
+  "published": {
+    "date-parts": [
+      [
+        1982,
+        4
+      ]
+    ]
+  },
+  "published-print": {
+    "date-parts": [
+      [
+        1982,
+        4
+      ]
+    ]
+  },
+  "published-online": null,
+  "type": "journal-article",
+  "article-number": null,
+  "URL": "https://doi.org/10.1148/radiology.143.1.7063747",
+  "relation": {},
+  "update-to": null
+}

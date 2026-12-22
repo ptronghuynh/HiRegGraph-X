@@ -1,0 +1,67 @@
+{
+  "DOI": "10.1038/nature13182",
+  "title": [
+    "A promoter-level mammalian expression atlas"
+  ],
+  "author": [
+    {
+      "name": "The FANTOM Consortium and the RIKEN PMI and CLST (DGT)",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "publisher": "Springer Science and Business Media LLC",
+  "container-title": [
+    "Nature"
+  ],
+  "short-container-title": [
+    "Nature"
+  ],
+  "volume": "507",
+  "issue": "7493",
+  "page": "462-470",
+  "published": {
+    "date-parts": [
+      [
+        2014,
+        3
+      ]
+    ]
+  },
+  "published-print": {
+    "date-parts": [
+      [
+        2014,
+        3
+      ]
+    ]
+  },
+  "published-online": {
+    "date-parts": [
+      [
+        2014,
+        3,
+        26
+      ]
+    ]
+  },
+  "type": "journal-article",
+  "article-number": null,
+  "URL": "https://doi.org/10.1038/nature13182",
+  "relation": {
+    "has-review": [
+      {
+        "id-type": "doi",
+        "id": "10.3410/f.718326486.793493008",
+        "asserted-by": "object"
+      }
+    ]
+  },
+  "update-to": null
+}

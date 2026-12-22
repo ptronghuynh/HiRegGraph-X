@@ -1,0 +1,133 @@
+{
+  "DOI": "10.1101/gr.227819.117",
+  "title": [
+    "Sequential regulatory activity prediction across chromosomes with convolutional neural networks"
+  ],
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0000-0001-7782-3548",
+      "authenticated-orcid": false,
+      "given": "David R.",
+      "family": "Kelley",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Yakir A.",
+      "family": "Reshef",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Maxwell",
+      "family": "Bileschi",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "David",
+      "family": "Belanger",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0001-9928-8216",
+      "authenticated-orcid": false,
+      "given": "Cory Y.",
+      "family": "McLean",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Jasper",
+      "family": "Snoek",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "publisher": "Cold Spring Harbor Laboratory",
+  "container-title": [
+    "Genome Research"
+  ],
+  "short-container-title": [
+    "Genome Res."
+  ],
+  "volume": "28",
+  "issue": "5",
+  "page": "739-750",
+  "published": {
+    "date-parts": [
+      [
+        2018,
+        3,
+        27
+      ]
+    ]
+  },
+  "published-print": {
+    "date-parts": [
+      [
+        2018,
+        5
+      ]
+    ]
+  },
+  "published-online": {
+    "date-parts": [
+      [
+        2018,
+        3,
+        27
+      ]
+    ]
+  },
+  "type": "journal-article",
+  "article-number": null,
+  "URL": "https://doi.org/10.1101/gr.227819.117",
+  "relation": {
+    "has-preprint": [
+      {
+        "id-type": "doi",
+        "id": "10.1101/161851",
+        "asserted-by": "object"
+      }
+    ]
+  },
+  "update-to": null
+}

@@ -1,0 +1,122 @@
+{
+  "DOI": "10.1093/bioinformatics/btab083",
+  "title": [
+    "DNABERT: pre-trained Bidirectional Encoder Representations from Transformers model for DNA-language in genome"
+  ],
+  "author": [
+    {
+      "given": "Yanrong",
+      "family": "Ji",
+      "sequence": "first",
+      "affiliation": [
+        {
+          "name": "Division of Health and Biomedical Informatics, Department of Preventive Medicine, Northwestern University Feinberg School of Medicine , Chicago, IL 60611, USA"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Zhihan",
+      "family": "Zhou",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Department of Computer Science, Northwestern University , Evanston, IL 60208, USA"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Han",
+      "family": "Liu",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Department of Computer Science, Northwestern University , Evanston, IL 60208, USA"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-7053-1064",
+      "authenticated-orcid": false,
+      "given": "Ramana V",
+      "family": "Davuluri",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Department of Biomedical Informatics, Stony Brook University , Stony Brook, NY 11794, USA"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "publisher": "Oxford University Press (OUP)",
+  "container-title": [
+    "Bioinformatics"
+  ],
+  "short-container-title": [],
+  "volume": "37",
+  "issue": "15",
+  "page": "2112-2120",
+  "published": {
+    "date-parts": [
+      [
+        2021,
+        2,
+        4
+      ]
+    ]
+  },
+  "published-print": {
+    "date-parts": [
+      [
+        2021,
+        8,
+        9
+      ]
+    ]
+  },
+  "published-online": {
+    "date-parts": [
+      [
+        2021,
+        2,
+        4
+      ]
+    ]
+  },
+  "type": "journal-article",
+  "article-number": null,
+  "URL": "https://doi.org/10.1093/bioinformatics/btab083",
+  "relation": {
+    "has-preprint": [
+      {
+        "id-type": "doi",
+        "id": "10.1101/2020.09.17.301879",
+        "asserted-by": "object"
+      }
+    ]
+  },
+  "update-to": null
+}

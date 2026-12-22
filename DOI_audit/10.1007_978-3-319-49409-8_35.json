@@ -1,0 +1,77 @@
+{
+  "DOI": "10.1007/978-3-319-49409-8_35",
+  "title": [
+    "Deep CORAL: Correlation Alignment for Deep Domain Adaptation"
+  ],
+  "author": [
+    {
+      "given": "Baochen",
+      "family": "Sun",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Kate",
+      "family": "Saenko",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "publisher": "Springer International Publishing",
+  "container-title": [
+    "Lecture Notes in Computer Science",
+    "Computer Vision – ECCV 2016 Workshops"
+  ],
+  "short-container-title": [],
+  "volume": null,
+  "issue": null,
+  "page": "443-450",
+  "published": {
+    "date-parts": [
+      [
+        2016
+      ]
+    ]
+  },
+  "published-print": {
+    "date-parts": [
+      [
+        2016
+      ]
+    ]
+  },
+  "published-online": {
+    "date-parts": [
+      [
+        2016,
+        11,
+        24
+      ]
+    ]
+  },
+  "type": "book-chapter",
+  "article-number": null,
+  "URL": "https://doi.org/10.1007/978-3-319-49409-8_35",
+  "relation": {
+    "is-part-of": [
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1007/978-3-319-49409-8",
+        "asserted-by": "object"
+      }
+    ]
+  },
+  "update-to": null
+}

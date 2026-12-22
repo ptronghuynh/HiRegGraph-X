@@ -1,0 +1,102 @@
+{
+  "DOI": "10.1534/genetics.118.301895",
+  "title": [
+    "Sequence Characteristics Distinguish Transcribed Enhancers from Promoters and Predict Their Breadth of Activity"
+  ],
+  "author": [
+    {
+      "given": "Laura L",
+      "family": "Colbran",
+      "sequence": "first",
+      "affiliation": [
+        {
+          "name": "Vanderbilt Genetics Institute, Vanderbilt University, Nashville, Tennessee 37235"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Ling",
+      "family": "Chen",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Department of Biological Sciences, Vanderbilt University, Nashville, Tennessee 37235"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "John A",
+      "family": "Capra",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Vanderbilt Genetics Institute, Vanderbilt University, Nashville, Tennessee 37235"
+        },
+        {
+          "name": "Department of Biological Sciences, Vanderbilt University, Nashville, Tennessee 37235"
+        },
+        {
+          "name": "Center for Structural Biology, Departments of Biomedical Informatics and Computer Science, Vanderbilt University, Nashville, Tennessee 37235"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "publisher": "Oxford University Press (OUP)",
+  "container-title": [
+    "Genetics"
+  ],
+  "short-container-title": [],
+  "volume": "211",
+  "issue": "4",
+  "page": "1205-1217",
+  "published": {
+    "date-parts": [
+      [
+        2019,
+        1,
+        29
+      ]
+    ]
+  },
+  "published-print": {
+    "date-parts": [
+      [
+        2019,
+        4,
+        1
+      ]
+    ]
+  },
+  "published-online": {
+    "date-parts": [
+      [
+        2019,
+        1,
+        29
+      ]
+    ]
+  },
+  "type": "journal-article",
+  "article-number": null,
+  "URL": "https://doi.org/10.1534/genetics.118.301895",
+  "relation": {},
+  "update-to": null
+}

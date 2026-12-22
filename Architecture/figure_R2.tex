@@ -1,0 +1,6 @@
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{HiRegGraph-X_R2.pdf}
+  \caption{HiRegGraph-X R2 architecture. Each of $n$ windows is represented by $m$ selected, normalised hexamer features. The training SVD supplies $V$. The row-normalised hexamer graph $P$ links reverse complements and five-base suffix--prefix matches and includes self-loops. Each row of $G$ averages ten training neighbours selected by cosine similarity in $A$, excluding the query itself. The subscript $\mathrm{tr}$ selects training rows. $S$ standardises each block with its own training statistics. The maps $\phi_s$ and $\phi_w$ are affine projections followed by ReLU. Both terms in $b$ use the same $\phi_w$. The classifier concatenates $a+b$ with $b$. Dropout is active only during training. The sigmoid converts the logit to a promoter probability, with $\hat p\geq0.5$ classified as promoter.}
+  \label{fig:hireggraph-r2}
+\end{figure}

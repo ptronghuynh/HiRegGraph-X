@@ -1,0 +1,10 @@
+2.9.1+cu128 NVIDIA GeForce RTX 3060 Laptop GPU
+DNA [] ['cls.predictions.bias', 'cls.predictions.decoder.bias', 'cls.predictions.decoder.weight', 'cls.predictions.transform.LayerNorm.bias', 'cls.predictions.transform.LayerNorm.weight', 'cls.predictions.transform.dense.bias', 'cls.predictions.transform.dense.weight', 'pooler.dense.bias', 'pooler.dense.weight']
+DNA 0 0.14458840000042983
+DNA 100 14.721040600000379
+DNA 200 29.327000100000078
+DNA 300 43.812102900000355
+DNA 400 58.330215100000714
+DNA frozen 64.25244230000044 452051968
+DNA fit 33.14375259999997
+DNA test all 73.13082010000016 655720960

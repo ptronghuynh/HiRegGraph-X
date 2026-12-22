@@ -1,0 +1,182 @@
+{
+  "DOI": "10.1093/bioinformatics/btad190",
+  "title": [
+    "bootRanges: flexible generation of null sets of genomic ranges for hypothesis testing"
+  ],
+  "author": [
+    {
+      "given": "Wancen",
+      "family": "Mu",
+      "sequence": "first",
+      "affiliation": [
+        {
+          "name": "Department of Biostatistics, University of North Carolina , Chapel Hill 27514, United States"
+        }
+      ],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0003-4051-3217",
+      "authenticated-orcid": false,
+      "given": "Eric S",
+      "family": "Davis",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Curriculum in Bioinformatics and Computational Biology, University of North Carolina, Chapel Hill 27514, United States"
+        }
+      ],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "given": "Stuart",
+      "family": "Lee",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Genentech, South San Francisco , Western California 94080, United States"
+        }
+      ],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "given": "Mikhail G",
+      "family": "Dozmorov",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Department of Biostatistics, Virginia Commonwealth University , Richmond, VA 23284, United States"
+        },
+        {
+          "name": "Department of Pathology, Virginia Commonwealth University , Richmond, VA 23284, United States"
+        }
+      ],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0003-2123-0051",
+      "authenticated-orcid": false,
+      "given": "Douglas H",
+      "family": "Phanstiel",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Curriculum in Bioinformatics and Computational Biology, University of North Carolina, Chapel Hill 27514, United States"
+        },
+        {
+          "name": "Thurston Arthritis Research Center, University of North Carolina , Chapel Hill 27514, United States"
+        },
+        {
+          "name": "Department of Cell Biology and Physiology, University of North Carolina , Chapel Hill 27514, United States"
+        },
+        {
+          "name": "Lineberger Comprehensive Cancer Center, University of North Carolina , Chapel Hill 27514, United States"
+        },
+        {
+          "name": "Curriculum in Genetics and Molecular Biology, University of North Carolina , Chapel Hill 27514, United States"
+        }
+      ],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0001-8401-0545",
+      "authenticated-orcid": false,
+      "given": "Michael I",
+      "family": "Love",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Department of Biostatistics, University of North Carolina , Chapel Hill 27514, United States"
+        },
+        {
+          "name": "Curriculum in Bioinformatics and Computational Biology, University of North Carolina, Chapel Hill 27514, United States"
+        },
+        {
+          "name": "Lineberger Comprehensive Cancer Center, University of North Carolina , Chapel Hill 27514, United States"
+        },
+        {
+          "name": "Department of Genetics, University of North Carolina , Chapel Hill 27514, United States"
+        }
+      ],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    }
+  ],
+  "publisher": "Oxford University Press (OUP)",
+  "container-title": [
+    "Bioinformatics"
+  ],
+  "short-container-title": [],
+  "volume": "39",
+  "issue": "5",
+  "page": null,
+  "published": {
+    "date-parts": [
+      [
+        2023,
+        4,
+        12
+      ]
+    ]
+  },
+  "published-print": {
+    "date-parts": [
+      [
+        2023,
+        5,
+        4
+      ]
+    ]
+  },
+  "published-online": {
+    "date-parts": [
+      [
+        2023,
+        4,
+        12
+      ]
+    ]
+  },
+  "type": "journal-article",
+  "article-number": "btad190",
+  "URL": "https://doi.org/10.1093/bioinformatics/btad190",
+  "relation": {
+    "has-preprint": [
+      {
+        "id-type": "doi",
+        "id": "10.1101/2022.09.02.506382",
+        "asserted-by": "object"
+      }
+    ]
+  },
+  "update-to": null
+}

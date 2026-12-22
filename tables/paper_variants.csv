@@ -1,0 +1,7 @@
+Variant,Sequence,Word,Addition,Alignment,Teacher
+Sequence only,Yes,–,–,–,–
+Word only,–,Yes,–,–,–
+Concatenation,Yes,Yes,–,–,–
+Cross addition,Yes,Yes,Yes,–,–
+With alignment,Yes,Yes,Yes,Yes,–
+Complete R2,Yes,Yes,Yes,Yes,Yes

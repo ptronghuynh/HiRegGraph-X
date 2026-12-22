@@ -1,0 +1,290 @@
+{
+  "DOI": "10.1371/journal.pcbi.1006484",
+  "title": [
+    "Prediction of gene regulatory enhancers across species reveals evolutionarily conserved sequence properties"
+  ],
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0000-0002-3272-1852",
+      "authenticated-orcid": true,
+      "given": "Ling",
+      "family": "Chen",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Alexandra E.",
+      "family": "Fish",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0001-9743-1795",
+      "authenticated-orcid": true,
+      "given": "John A.",
+      "family": "Capra",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "publisher": "Public Library of Science (PLoS)",
+  "container-title": [
+    "PLOS Computational Biology"
+  ],
+  "short-container-title": [
+    "PLoS Comput Biol"
+  ],
+  "volume": "14",
+  "issue": "10",
+  "page": "e1006484",
+  "published": {
+    "date-parts": [
+      [
+        2018,
+        10,
+        4
+      ]
+    ]
+  },
+  "published-print": null,
+  "published-online": {
+    "date-parts": [
+      [
+        2018,
+        10,
+        4
+      ]
+    ]
+  },
+  "type": "journal-article",
+  "article-number": null,
+  "URL": "https://doi.org/10.1371/journal.pcbi.1006484",
+  "relation": {
+    "has-preprint": [
+      {
+        "id-type": "doi",
+        "id": "10.1101/110676",
+        "asserted-by": "object"
+      }
+    ],
+    "has-part": [
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.g001",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.g002",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.g003",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.g004",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.g005",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.g006",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.g007",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.t001",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.s001",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.s002",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.s003",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.s004",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.s005",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.s006",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.s007",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.s008",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.s009",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.s010",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.s011",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.s012",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.s013",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.s014",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.s015",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.s016",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.s017",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.s018",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.s019",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.s020",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.s021",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.s022",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.s023",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.s024",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.s025",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.s026",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.s027",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1371/journal.pcbi.1006484.s028",
+        "asserted-by": "subject"
+      }
+    ]
+  },
+  "update-to": [
+    {
+      "DOI": "10.1371/journal.pcbi.1006484",
+      "type": "new_version",
+      "label": "New version",
+      "source": "publisher",
+      "updated": {
+        "date-parts": [
+          [
+            2018,
+            10,
+            16
+          ]
+        ],
+        "date-time": "2018-10-16T00:00:00Z",
+        "timestamp": 1539648000000
+      }
+    }
+  ]
+}

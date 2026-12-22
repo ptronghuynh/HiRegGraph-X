@@ -1,0 +1,10 @@
+2.9.1+cu128 NVIDIA GeForce RTX 3060 Laptop GPU
+NT [] ['lm_head.bias', 'lm_head.decoder.weight', 'lm_head.dense.bias', 'lm_head.dense.weight', 'lm_head.layer_norm.bias', 'lm_head.layer_norm.weight']
+NT 0 0.15427360000012413
+NT 100 15.688650900000539
+NT 200 31.15106939999987
+NT 300 46.72189739999976
+NT 400 65.72066059999997
+NT frozen 73.45915659999991 1094092288
+NT fit 39.18780289999995
+NT test all 92.70953490000011 1432032256

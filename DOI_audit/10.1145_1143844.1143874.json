@@ -1,0 +1,60 @@
+{
+  "DOI": "10.1145/1143844.1143874",
+  "title": [
+    "The relationship between Precision-Recall and ROC curves"
+  ],
+  "author": [
+    {
+      "given": "Jesse",
+      "family": "Davis",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Mark",
+      "family": "Goadrich",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "publisher": "ACM Press",
+  "container-title": [
+    "Proceedings of the 23rd international conference on Machine learning  - ICML '06"
+  ],
+  "short-container-title": [],
+  "volume": null,
+  "issue": null,
+  "page": "233-240",
+  "published": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "published-print": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "published-online": null,
+  "type": "proceedings-article",
+  "article-number": null,
+  "URL": "https://doi.org/10.1145/1143844.1143874",
+  "relation": {},
+  "update-to": null
+}

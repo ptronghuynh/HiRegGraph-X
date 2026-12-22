@@ -1,0 +1,5 @@
+Ranking,HE,HF,ME,MF
+Source coefficients,0.7108,0.7387,0.7402,0.6927
+Random subset,0.6530,0.7091,0.6780,0.6552
+Mutual information,0.7010,0.7399,0.7395,0.7046
+Target coefficients,0.6887,0.7464,0.7090,0.6978

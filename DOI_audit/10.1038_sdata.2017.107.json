@@ -1,0 +1,266 @@
+{
+  "DOI": "10.1038/sdata.2017.107",
+  "title": [
+    "FANTOM5 CAGE profiles of human and mouse reprocessed for GRCh38 and GRCm38 genome assemblies"
+  ],
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0000-0001-7458-801X",
+      "authenticated-orcid": false,
+      "given": "Imad",
+      "family": "Abugessaisa",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Shuhei",
+      "family": "Noguchi",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Akira",
+      "family": "Hasegawa",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Jayson",
+      "family": "Harshbarger",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Atsushi",
+      "family": "Kondo",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0001-7337-7325",
+      "authenticated-orcid": false,
+      "given": "Marina",
+      "family": "Lizio",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Jessica",
+      "family": "Severin",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Piero",
+      "family": "Carninci",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Hideya",
+      "family": "Kawaji",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0001-5085-0802",
+      "authenticated-orcid": false,
+      "given": "Takeya",
+      "family": "Kasukawa",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "publisher": "Springer Science and Business Media LLC",
+  "container-title": [
+    "Scientific Data"
+  ],
+  "short-container-title": [
+    "Sci Data"
+  ],
+  "volume": "4",
+  "issue": "1",
+  "page": null,
+  "published": {
+    "date-parts": [
+      [
+        2017,
+        8,
+        29
+      ]
+    ]
+  },
+  "published-print": null,
+  "published-online": {
+    "date-parts": [
+      [
+        2017,
+        8,
+        29
+      ]
+    ]
+  },
+  "type": "journal-article",
+  "article-number": "170107",
+  "URL": "https://doi.org/10.1038/sdata.2017.107",
+  "relation": {
+    "references": [
+      {
+        "id-type": "doi",
+        "id": "http://doi.org/10.5281/zenodo.545682",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "uri",
+        "id": "https://trace.ddbj.nig.ac.jp/DRASearch/submission?acc=DRA000991",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "uri",
+        "id": "https://trace.ddbj.nig.ac.jp/DRASearch/submission?acc=DRA001026",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "uri",
+        "id": "https://trace.ddbj.nig.ac.jp/DRASearch/submission?acc=DRA001027",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "uri",
+        "id": "https://trace.ddbj.nig.ac.jp/DRASearch/submission?acc=DRA001028",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "uri",
+        "id": "https://trace.ddbj.nig.ac.jp/DRASearch/submission?acc=DRA001101",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "uri",
+        "id": "https://trace.ddbj.nig.ac.jp/DRASearch/submission?acc=DRA002216",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "uri",
+        "id": "https://trace.ddbj.nig.ac.jp/DRASearch/submission?acc=DRA002711",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "uri",
+        "id": "https://trace.ddbj.nig.ac.jp/DRASearch/submission?acc=DRA002747",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "uri",
+        "id": "https://trace.ddbj.nig.ac.jp/DRASearch/submission?acc=DRA002748",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "http://doi.org/10.18908/lsdba.nbdc01389-000.V002",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "http://doi.org/10.6084/m9.figshare.c.3743288",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "http://doi.org/10.6084/m9.figshare.c.3743378",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "uri",
+        "id": "http://hgdownload.cse.ucsc.edu/goldenpath/hg38/bigZips/hg38.fa.gz",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "uri",
+        "id": "http://hgdownload.cse.ucsc.edu/goldenpath/mm10/bigZips/chromFa.tar.gz",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "http://doi.org/10.6084/m9.figshare.4883819",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "http://doi.org/10.6084/m9.figshare.4883822",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "uri",
+        "id": "http://hgdownload.cse.ucsc.edu/goldenPath/hg19/liftOver/hg19ToHg38.over.chain.gz",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "uri",
+        "id": "http://hgdownload.cse.ucsc.edu/goldenPath/mm9/liftOver/mm9ToMm10.over.chain.gz",
+        "asserted-by": "subject"
+      }
+    ]
+  },
+  "update-to": null
+}
