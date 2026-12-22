@@ -22,17 +22,7 @@ def blocks(i):
 rng=np.random.default_rng(913)
 # share each block draw across assays from the same species
 ids=np.array([blocks(i) for i in range(len(Y))],dtype=object)
-def auc_boot(scores,target,weights):
- idx=np.argsort(scores)
- y=target[idx]
- ends=np.flatnonzero(np.r_[np.diff(scores[idx])!=0,True])
- out=[]
- for a in range(0,len(weights),100):
-    w=weights[a:a+100,idx]
-    pos=np.add.reduceat(w*y,ends,axis=1)
-    neg=np.add.reduceat(w*(1-y),ends,axis=1)
-    out.append((pos*(neg.cumsum(1)-neg*.5)).sum(1)/pos.sum(1)/neg.sum(1))
- return np.concatenate(out)
+from block_auc import auc_boot
 def calcboot(config,mask,weights):
  pred=[]
  for seed in seeds:

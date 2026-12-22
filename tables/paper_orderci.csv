@@ -1,0 +1,13 @@
+Contrast,Order,Estimate,Lower 95%,Upper 95%
+Human F − E,EE,0.0164,−0.0036,0.0369
+Human F − E,EF,0.0164,−0.0036,0.0369
+Human F − E,FE,0.0191,−0.0007,0.0394
+Human F − E,FF,0.0191,−0.0007,0.0394
+Mouse F − E,EE,−0.0064,−0.0307,0.0170
+Mouse F − E,EF,−0.0053,−0.0303,0.0183
+Mouse F − E,FE,−0.0064,−0.0303,0.0172
+Mouse F − E,FF,−0.0053,−0.0291,0.0185
+Interaction,EE,−0.0228,−0.0544,0.0085
+Interaction,EF,−0.0217,−0.0545,0.0108
+Interaction,FE,−0.0255,−0.0566,0.0047
+Interaction,FF,−0.0244,−0.0554,0.0071

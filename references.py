@@ -26,20 +26,28 @@ pr 10.1145/1143844.1143874
 saito 10.1371/journal.pone.0118432
 metrics 10.1016/j.ipm.2009.03.002
 mcc 10.1186/s12864-019-6413-7
+ecorr 10.1038/s41586-021-04226-3
+gcorr 10.1371/journal.pcbi.1004035
+kunsch 10.1214/aos/1176347265
 block 10.1093/bioinformatics/btad190""".splitlines())
 
 def reference(k):
     doi=DOIS[k]
     x=json.loads((Path('DOI_audit')/(doi.replace('/','_')+'.json')).read_text(encoding='utf-8-sig'))
-    assert x['DOI'].lower()==doi.lower() and all(a['type']=='new_version' and a['DOI']==doi for a in x.get('update-to') or [])
+    assert x['DOI'].lower()==doi.lower()
+    corrections={'ecorr':'encode','gcorr':'gkm'}
+    if k in corrections:
+        assert any(a['type']=='correction' and a['DOI']==DOIS[corrections[k]] for a in x['update-to'])
+    else:assert all(a['type']=='new_version' and a['DOI']==doi for a in x.get('update-to') or [])
     def short(a):
         if 'name' in a:return a['name']
         initials=''.join(s[0] for s in re.findall(r'[^\W\d_]+',a['given']))
         return a['family']+' '+initials
     authors=x['author']
     if k=='enhancer':authors=[a for a in authors if 'family' in a]
-    if k=='encode':authors=authors[:1]
+    if k in ['encode','ecorr']:authors=authors[:1]
     auth=', '.join(short(a) for a in authors[:3])+(', et al' if len(authors)>3 else '')
+    if k=='kunsch':auth='Künsch HR'
     yr=str((x['published-print'] or x['published'])['date-parts'][0][0])
     title=html.unescape(x['title'][0]).rstrip('.')
     journal=html.unescape(x['container-title'][0])
@@ -47,6 +55,7 @@ def reference(k):
     if k=='pr':journal='Proceedings of the 23rd International Conference on Machine Learning'
     vol=x['volume'] or ''
     pages=x['page'] or x['article-number'] or ''
+    if k=='ecorr':pages='E3'
     if k=='remap':pages='170107'
     if k=='coral':vol='9915'
     assert pages or k=='registry'

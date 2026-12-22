@@ -1,0 +1,7 @@
+Family,Design,States,Replayed
+Complete R2,60 trajectories × 3 epochs,180,180
+Other graph variants,5 variants × 3 sizes × 5 seeds,75,75
+CNN,2 inputs × 5 seeds,10,10
+Logistic regression,13 teachers + 3 comparators,16,0
+Partial fine-tuning,2 encoders × 1 fit,2,0
+Total,4 cohorts per state,283,265

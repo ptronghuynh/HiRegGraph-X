@@ -21,7 +21,7 @@ assert d.run.nunique()==283 and len(d)==1132 and len(pd.read_csv('replay.csv'))=
 assert (d.macroF1<=d.acc+1e-12).all() and (d.macroR-d.acc).abs().max()<1e-12
 assert len(pd.read_csv('timing.csv'))==283
 assert len(list(Path('runs').glob('*.npz')))==283
-pack('S1.zip','README.md *requirements.txt *.csv *.json manuscript.txt cache/*.txt cache/ranking.npz cache/*_graph.npz DNA.log NT.log tables/*.csv cohorts.py features.py train.py cnn.py foundation.py collect.py scores.py composition.py matched_ci.py intervals.py verify_models.py tables.py exhibits.py publish.py references.py equations/*.xml windows.txt.gz Architecture/HiRegGraph-X_R2.pdf Architecture/HiRegGraph-X_R2.png Architecture/figure_R2.tex Architecture/HiRegGraph-X_R2.drawio')
+pack('S1.zip','README.md *requirements.txt *.csv *.json manuscript.txt cache/*.txt cache/ranking.npz cache/*_graph.npz DNA.log NT.log tables/*.csv cohorts.py features.py train.py cnn.py foundation.py collect.py scores.py composition.py matched_ci.py intervals.py verify_models.py tables.py exhibits.py publish.py references.py additional.py block_auc.py sensitivity/*.py sensitivity/*.csv sensitivity/*.npz sensitivity/README.md equations/*.xml windows.txt.gz Architecture/HiRegGraph-X_R2.pdf Architecture/HiRegGraph-X_R2.png Architecture/figure_R2.tex Architecture/HiRegGraph-X_R2.drawio')
 pack('S2.zip','runs/*.npz')
 pack('Checkpoints.zip','runs/*.pt')
 pack('LaTeX.zip','main.tex DOI_check.csv figures/*.pdf Architecture/HiRegGraph-X_R2.pdf Architecture/HiRegGraph-X_R2.drawio')

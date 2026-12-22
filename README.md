@@ -3,13 +3,19 @@
 **Hexamer vocabulary size and base composition in promoter–enhancer classification across human and mouse datasets**  
 Pham Trong Huynh · Ho Chi Minh City University of Natural Resources and Environment
 
-[Download the versioned data, predictions and checkpoints](https://github.com/ptronghuynh/HiRegGraph-X/releases/tag/v2.0). Verify the archives against SHA256SUMS.txt before extraction. A source checkout already contains S1. Extract S2.zip into the same directory to reproduce the report. For checkpoint replay, extract Checkpoints.zip there and run features.py before verify_models.py. The pretrained backbone weights are external dependencies.
+[Download the versioned data, predictions and checkpoints](https://github.com/ptronghuynh/HiRegGraph-X/releases/tag/v2.1). Verify the archives against SHA256SUMS.txt before extraction. A source checkout already contains S1. Extract S2.zip into the same directory to reproduce the report. For checkpoint replay, extract Checkpoints.zip there and run features.py before verify_models.py. The pretrained backbone weights are external dependencies.
 
 This is an independent reconstruction. The earlier unpublished draft, its audit, historical scores and old graphs are not input to any calculation. The older values cannot be attributed to particular checkpoints. R2 uses SVD instead of skip-gram, fixed graph aggregation instead of the unavailable GraphSAGE implementation, and a separate within-vocabulary logistic teacher instead of foundation-model teachers. All four evaluation sets are new.
 
+## Changes in v2.1
+
+The classifier and stored predictions remain R2. The original block bootstrap indexed tied score groups at their final element. Version 2.1 groups equal scores at their first position and checks weighted AUROC against scikit-learn. The corrected point estimates and intervals replace the earlier bootstrap values. The primary conclusions are unchanged. The primary AUROC sweep, checkpoint weights and fitted states have not been replaced.
+
+Average precision replaces trapezoidal PR area in Table 7. Both remain in metrics.csv. Figure 2 and Figure 9 show sample standard deviations. The model contrasts use paired block intervals conditional on the fitted states. Sensitivity analyses use the same genomic split. The code, reversed sample predictions and tables are in sensitivity/. The checks described below use the supplied predictions. Regenerating the original candidate pools requires the raw project data described separately.
+
 ## Verify the release
 
-Download S1.zip and S2.zip from [v2.0](https://github.com/ptronghuynh/HiRegGraph-X/releases/tag/v2.0) into the repository root. From the root, run these commands with Python 3.12 in a clean virtual environment.
+Download S1.zip and S2.zip from [v2.1](https://github.com/ptronghuynh/HiRegGraph-X/releases/tag/v2.1) into the repository root. From the root, run these commands with Python 3.12 in a clean virtual environment.
 
 ~~~sh
 python -m pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
@@ -26,9 +32,12 @@ Unpack S1 and S2 into the same empty directory. Work there. S1 includes the sour
     python intervals.py
     python composition.py
     python matched_ci.py
+    python additional.py
+    python sensitivity/contrasts.py
+    python sensitivity/joint.py
     python publish.py
 
-The full article has 14 main tables, nine figures and 11 equations. The final reporting command runs tables.py and exhibits.py. It reads the prediction files in runs/ for the ROC and precision–recall plots. Leave S2 unpacked beside the contents of S1. Tables prefixed paper_ contain displayed values. Analysis CSV files retain additional precision. The equations/ directory contains native Word equation XML. Reusing it does not require Microsoft Office or a converter. To rebuild changed equations on Windows, remove only the corresponding XML in a working copy and supply latex2mathml 3.81.1 and the Microsoft Office MML2OMML stylesheet. The LaTeX equations come directly from publish.py. It rebuilds tables, figures, the manuscript DOCX and main.tex. Keep the Architecture directory beside main.tex. Its editable draw.io source, vector PDF, Word PNG and caption are included in S1. Compile twice with pdflatex or export the Word files to PDF. The file main.pdf is compiled from LaTeX. Manuscript.pdf is exported from Word. Both versions place the exhibits near the relevant text. Cohort sizes in the narrative describe the fixed design. Clinical or experimental efficacy is outside the scope of these classification scores.
+The full article has 14 main tables, seven appendix tables, nine figures and 11 equations. The final reporting command runs tables.py and exhibits.py. It reads the prediction files in runs/ for the ROC and precision–recall plots. Leave S2 unpacked beside the contents of S1. Tables prefixed paper_ contain displayed values. Analysis CSV files retain additional precision. The equations/ directory contains native Word equation XML. Reusing it does not require Microsoft Office or a converter. To rebuild changed equations on Windows, remove only the corresponding XML in a working copy and supply latex2mathml 3.81.1 and the Microsoft Office MML2OMML stylesheet. The LaTeX equations come directly from publish.py. It rebuilds tables, figures, the manuscript DOCX and main.tex. Keep the Architecture directory beside main.tex. Its editable draw.io source, vector PDF, Word PNG and caption are included in S1. Compile twice with pdflatex or export the Word files to PDF. The file main.pdf is compiled from LaTeX. Manuscript.pdf is exported from Word. Both versions place the exhibits near the relevant text. Cohort sizes in the narrative describe the fixed design. Clinical or experimental efficacy is outside the scope of these classification scores.
 
 ## Files and interpretation
 Rows in windows.txt.gz and the arrays y, logit, prob and pred in each NPZ use exactly the order of cohort.csv, without the header. Use split to identify evaluated rows. HE, HF, ME and MF denote human ENCODE, human FANTOM5, mouse ENCODE and mouse FANTOM5. Coordinates are zero-based half-open. Human uses hg38 and mouse uses mm10. The positive class is promoter. The other splits are train, val, selector and adapt. Do not count training records in test metrics.
@@ -52,4 +61,4 @@ Use the CPU environment again for collect.py. The classifiers use frozen final h
 
 
 ## Citation and display checks
-The manuscript source is manuscript.txt. The reporting script assigns citation numbers by first appearance, checks references to all 11 equations, 14 tables and nine figures, and writes the same bibliography to both formats. Reference metadata come from the 25 publisher deposits stored in DOI_audit. DOI_check.csv links each reference to its citing sections. DOI_links.csv records the HTTP redirect returned by the DOI resolver. These records allow offline regeneration with references.py. The article uses the print year where available and the online year for online-only records. The abbreviated author lists and conference names follow the manuscript display style.
+The manuscript source is manuscript.txt. The reporting script assigns citation numbers by first appearance, checks references to all 11 equations, 21 tables and nine figures, and writes the same bibliography to both formats. Reference metadata come from the 28 publisher deposits stored in DOI_audit. DOI_check.csv links each reference to its citing sections. DOI_links.csv records the HTTP redirect returned by the DOI resolver. These records allow offline regeneration with references.py. The article uses the print year where available and the online year for online-only records. The abbreviated author lists and conference names follow the manuscript display style.

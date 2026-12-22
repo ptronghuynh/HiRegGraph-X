@@ -29,7 +29,7 @@ fig,ax=pair(3.8)
 panels(ax,['Human','Mouse'])
 for i,z in enumerate(cells):
  p=ax[i//2];v=s.loc[[(k,z) for k in keys]]
- p.errorbar(np.arange(6),v.AUROC_mean,yerr=v.halfwidth_seed95,color=c[i],label=names[i].split()[1],marker=['o','s'][i%2],ls=['-','--'][i%2],capsize=3)
+ p.errorbar(np.arange(6),v.AUROC_mean,yerr=v.AUROC_std,color=c[i],label=names[i].split()[1],marker=['o','s'][i%2],ls=['-','--'][i%2],capsize=3)
  p.set_xticks(range(6),['100','250','500','1,000','2,000','4,096'],fontsize=9.5);p.set_ylim(.667,.83);p.set_xlabel('Retained hexamers')
  p.legend(loc='upper left',frameon=False,ncol=2,fontsize=10)
 ax[0].set_ylabel('Mean AUROC')
@@ -61,17 +61,18 @@ ax[0].legend(loc='lower right',ncol=2,frameon=False,fontsize=9.5)
 save(fig,'curves')
 # Changes from the 100-word comparator for each of six variants
 modes=['seq','word','dual','plain','align','cross']
-variants=['Sequence only','Word only','Concatenation','Cross addition','With alignment','Complete R2']
+variants=['Sequence only','Word only','Concatenation','Cross addition','Alignment only','Complete R2']
 av=ab.groupby(['model','key','ds']).AUROC.mean()
 fig,ax=pair(3.7)
 for ix,(q,k) in enumerate(zip(ax,['lr500','lr4096'])):
  values=np.array([[av[mo,k,z]-av[mo,'lr100',z] for z in cells] for mo in modes])
- q.imshow(values,cmap='Blues',vmin=0,vmax=.065,aspect='auto')
+ heat=q.imshow(values,cmap='Blues',vmin=0,vmax=.065,aspect='auto')
  q.set_xticks(range(4),short);q.set_yticks(range(6),variants if ix==0 else ['']*6)
  q.set_title(['A   500 minus 100','B   4,096 minus 100'][ix],pad=9)
  q.tick_params(length=0)
  for y,x in np.ndindex(values.shape):
     q.text(x,y,'%.3f'%values[y,x],color='white' if values[y,x]>.034 else '#172c3f',ha='center',va='center',fontsize=10)
+fig.colorbar(heat,ax=ax,shrink=.84,pad=.025,label='AUROC gain',ticks=[0,.02,.04,.06])
 save(fig,'ablation')
 # Composition, first on all windows and then conditional on exact count
 counts=np.array([w.count('G')+w.count('C') for w in gzip.open('windows.txt.gz','rt')])
@@ -99,12 +100,16 @@ forest()
 models=[('lr4096','LR','TF–IDF + LR'),('mean','LR','Mean vectors + LR'),('onehot','CNN','One-hot CNN'),('embedding','CNN','Hexamer CNN'),('DNA','LR','DNABERT frozen'),('DNA','tuned','DNABERT tuned'),('NT','LR','NT-500M frozen'),('NT','tuned','NT-500M tuned'),('lr4096','cross','HiRegGraph-X R2')]
 def benchmark(k,mod):
  return base[(base.key==k)&(base.model==mod)].groupby('ds').AUROC.mean().loc[cells].to_numpy()
-fig,q=plt.subplots(figsize=(9,4.05),layout='constrained')
+pairci=pd.read_csv('sensitivity/paired.csv').set_index(['comparison','ds'])
+fig,q=plt.subplots(figsize=(9,4.35),layout='constrained')
 for i,(k,mo,lab) in enumerate(models[:-1]):
  delta=benchmark(k,mo)-by('lr4096')
- for j,v0 in enumerate(delta):q.scatter(v0,i+(j-1.5)*.13,s=38,marker='os^D'[j],color=c[j],label=cells[j] if i==0 else None)
+ for j,v0 in enumerate(delta):
+    row=pairci.loc[(k+'_'+mo,cells[j])]
+    assert abs(row.estimate-v0)<1.e-10
+    q.errorbar(v0,i+(j-1.5)*.185,xerr=[[v0-row.low],[row.high-v0]],fmt='os^D'[j],color=c[j],ms=4,elinewidth=1.05,capsize=1.5,label=cells[j] if i==0 else None)
 q.axvline(0,color='#324959',ls='--',lw=1.2);q.set_yticks(range(8),[row[2] for row in models[:-1]])
-q.set_ylim(7.55,-.6);grid(q,'x')
+q.set_ylim(7.55,-.65);grid(q,'x')
 q.legend(loc='upper left',ncol=2,frameon=False,fontsize=9,columnspacing=.4,handletextpad=.25)
 q.set_xlabel('AUROC difference relative to HiRegGraph-X R2');save(fig,'modeldiff')
 training=pd.read_csv('training.csv')

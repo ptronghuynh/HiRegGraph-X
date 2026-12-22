@@ -1,0 +1,13 @@
+Contrast,Cohort,Estimate,Lower 95%,Upper 95%
+Source − random,HE,0.05777,0.04234,0.07309
+Source − random,HF,0.02967,0.01475,0.04380
+Source − random,ME,0.06223,0.04713,0.07797
+Source − random,MF,0.03752,0.02156,0.05317
+Source − mutual information,HE,0.00972,−0.00626,0.02611
+Source − mutual information,HF,−0.00114,−0.01735,0.01549
+Source − mutual information,ME,0.00073,−0.01485,0.01638
+Source − mutual information,MF,−0.01190,−0.03048,0.00678
+Source − target,HE,0.02201,0.00461,0.03887
+Source − target,HF,−0.00768,−0.02445,0.00832
+Source − target,ME,0.03125,0.01299,0.04804
+Source − target,MF,−0.00512,−0.02312,0.01293

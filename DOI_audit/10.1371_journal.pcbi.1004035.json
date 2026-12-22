@@ -1,0 +1,71 @@
+{
+  "DOI": "10.1371/journal.pcbi.1004035",
+  "title": [
+    "Correction: Enhanced Regulatory Sequence Prediction Using Gapped k-mer Features"
+  ],
+  "author": [
+    {
+      "name": "The PLOS Computational Biology Staff",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    }
+  ],
+  "publisher": "Public Library of Science (PLoS)",
+  "container-title": [
+    "PLoS Computational Biology"
+  ],
+  "short-container-title": [
+    "PLoS Comput Biol"
+  ],
+  "volume": "10",
+  "issue": "12",
+  "page": "e1004035",
+  "published": {
+    "date-parts": [
+      [
+        2014,
+        12,
+        1
+      ]
+    ]
+  },
+  "published-print": null,
+  "published-online": {
+    "date-parts": [
+      [
+        2014,
+        12,
+        1
+      ]
+    ]
+  },
+  "type": "journal-article",
+  "article-number": null,
+  "URL": "https://doi.org/10.1371/journal.pcbi.1004035",
+  "relation": {},
+  "update-to": [
+    {
+      "DOI": "10.1371/journal.pcbi.1003711",
+      "type": "correction",
+      "label": "Correction",
+      "source": "publisher",
+      "updated": {
+        "date-parts": [
+          [
+            2014,
+            12,
+            1
+          ]
+        ],
+        "date-time": "2014-12-01T00:00:00Z",
+        "timestamp": 1417392000000
+      }
+    }
+  ]
+}
