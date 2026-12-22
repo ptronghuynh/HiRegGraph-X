@@ -70,13 +70,13 @@ tab('controls','Selection rules at a fixed budget of 100 words',['Ranking']+shor
 gr=gs.set_index(['key','dataset'])
 tab('graphs','Graph connectivity and observed label agreement',['Words','Word links','Train']+short,[[nr(sz),nr(gr.loc[(key,'train'),'word_edges']/2)]+[fmt(gr.loc[(key,z),'neighbor_label_agreement']) for z in ['train']+cells] for sz,key in zip(sizes,keys)],'Word links count unique undirected pairs, excluding self-loops. Agreement is the fraction of same-label directed edges to training nodes. The denominator is 100,000 for training queries and 28,000 for each evaluation cohort.',[2.0,3.0]+[2.2]*5)
 tab('metrics','Performance at three representative vocabulary sizes',['Cohort','Words','Acc.','F1+','Macro-F1','AUROC','AP','MCC'],[[z,nr(k[2:])]+[fmt(v(k,z,met)) for met in ['acc','binaryF1','macroF1','AUROC','AP','MCC']] for z in cells for k in ['lr100','lr500','lr4096']],'Scores are five-seed means. F1+ denotes promoter F1. AP denotes average precision. Accuracy, both F1 scores and MCC use the same threshold of 0.5.',[1.75,1.6,1.85,1.85,2.45,2.2,2.22,1.9],(3,6,9))
-tab('ablation','AUROC across six architectural variants',['Words','Variant']+short,[[nr(key[2:]),lab]+[fmt(av[mo,key,z]) for z in cells] for key in ['lr100','lr500','lr4096'] for mo,lab in zip(modes,variants)],'Five-seed means at epoch 30. Complete R2 uses the same predictions as the main vocabulary comparison. Single-branch variants set the other branch to zero.',[1.85,4.6]+[2.4]*4,(6,12))
+tab('ablation','AUROC across six architectural variants',['Words','Variant']+short,[[nr(key[2:]),lab]+[fmt(av[mo,key,z]) for z in cells] for key in ['lr100','lr500','lr4096'] for mo,lab in zip(modes,variants)],'Five-seed means at epoch 30. HiRegGraph-X uses the same predictions as the main vocabulary comparison. Single-branch variants set the other branch to zero.',[1.85,4.6]+[2.4]*4,(6,12))
 ph=d.query('model=="cross" and alpha==0.1').groupby(['key','epoch','ds']).AUROC.mean()
 tab('phases','AUROC at successive training checkpoints',['Words','Epoch','Stage']+short,[[nr(k[2:]),str(epoch),obj]+[fmt(ph[k,epoch,z]) for z in cells] for k in ['lr100','lr500','lr4096'] for epoch,obj in zip([20,25,30],['Source','Phase 2','Phase 3'])],'Five-seed means along the same training trajectories. Phase 2 adds alignment after epoch 20. Phase 3 also adds the teacher after epoch 25. These checkpoints differ in duration.',[1.8,1.8,3.6]+[2.2]*4,(3,6))
 tab('alpha','Sensitivity to word-neighbour weight at 100 words',['Weight α']+short,[[f'{a0:.2f}']+[f'{x:.6f}' for x in d.query('model=="cross" and epoch==30 and key=="lr100" and alpha==@a0').groupby('ds').AUROC.mean().loc[cells]] for a0 in [.01,.1,.5,1.]],'Mean AUROC at epoch 30. Six decimals expose small rank changes and do not imply that cohort performance is known to that precision.',[3]+[3.2]*4)
-tab('comp','GC content, ranking performance and matched pair coverage',['Cohort','Prom.','Enh.','GC','R2','GC − R2','Pairs','Share'],[[z]+[str(int(np.median(counts[mask[z]&(sq.y.values==y)]))) if np.median(counts[mask[z]&(sq.y.values==y)])%1==0 else str(np.median(counts[mask[z]&(sq.y.values==y)])) for y in [1,0]]+[fmt(gc.loc[z,'GC_only']),fmt(v('lr4096',z)),fmt(gc.loc[z,'GC_only']-v('lr4096',z)),nr(gc.loc[z,'pairs']),f"{100*gc.loc[z,'pairs']/1400**2:.2f}%"] for z in cells],'Prom. and Enh. give median GC counts. GC and R2 give AUROC for the count alone and the full vocabulary at epoch 30. Pairs and share refer to equal-GC comparisons among 1,960,000 possible pairs.',[1.7,1.7,1.55,1.9,1.85,2.65,2.4,1.85])
+tab('comp','GC content, ranking performance and matched pair coverage',['Cohort','Prom.','Enh.','GC','HiRegGraph-X','GC − HiRegGraph-X','Pairs','Share'],[[z]+[str(int(np.median(counts[mask[z]&(sq.y.values==y)]))) if np.median(counts[mask[z]&(sq.y.values==y)])%1==0 else str(np.median(counts[mask[z]&(sq.y.values==y)])) for y in [1,0]]+[fmt(gc.loc[z,'GC_only']),fmt(v('lr4096',z)),fmt(gc.loc[z,'GC_only']-v('lr4096',z)),nr(gc.loc[z,'pairs']),f"{100*gc.loc[z,'pairs']/1400**2:.2f}%"] for z in cells],'Prom. and Enh. give median GC counts. GC and HiRegGraph-X give AUROC for the count alone and the full vocabulary at epoch 30. Pairs and share refer to equal-GC comparisons among 1,960,000 possible pairs.',[1.7,1.7,1.55,1.9,1.85,2.65,2.4,1.85])
 tab('matched','Concordance restricted to identical GC counts',['Cohort','100','4,096','Gain','Lower 95%','Upper 95%'],[[z,fmt(gc.loc[z,'within100']),fmt(gc.loc[z,'within4096'])]+ci(m.loc[z]) for z in cells]+[['Interaction','–','–']+ci(m.loc['interaction'])],'Concordance gives half credit to tied scores. Intervals refer to the paired gains. The last row compares resource contrasts between species.',[3,2.2,2.2,2.4,3,3],(4,))
-tab('models','AUROC for alternative classifiers and HiRegGraph-X R2',['Model']+short,[[lab]+list(map(fmt,benchmark(key,mo))) for key,mo,lab in models],'LR denotes logistic regression. Frozen representations use LR. Tuned models update the final encoder block and head. CNNs and R2 use five seeds. Other entries are single fits.',[5.5]+[2.6]*4,(2,4,8))
+tab('models','AUROC for alternative classifiers and HiRegGraph-X',['Model']+short,[[lab]+list(map(fmt,benchmark(key,mo))) for key,mo,lab in models],'LR denotes logistic regression. Frozen representations use LR. Tuned models update the final encoder block and head. CNNs and HiRegGraph-X use five seeds. Other entries are single fits.',[5.5]+[2.6]*4,(2,4,8))
 def time_row(k):
  t0=tm[tm.run.str.fullmatch(k+'_cross_.*_0.1_30')]
  assert len(t0)==5
@@ -103,14 +103,14 @@ args.update(mflo=fmt(b.loc['MF','low']),mfhi=fmt(b.loc['MF','high']),prep=time_r
 args['diffHE']=fmt(-b.loc['HE_full_minus_mean','estimate'])
 args['diffHF']=fmt(-b.loc['HF_full_minus_mean','estimate'])
 caps={
-'architecture':'HiRegGraph-X R2. The sequence and hexamer branches share the same training neighbours. The two hexamer projections share weights. The classifier concatenates the sum of the branch outputs with the refined hexamer projection. Dropout operates only during training.',
+'architecture':'HiRegGraph-X. The sequence and hexamer branches share the same training neighbours. The two hexamer projections share weights. The classifier concatenates the sum of the branch outputs with the refined hexamer projection. Dropout operates only during training.',
 'sweep':'Vocabulary size and ranking performance. Points show five-seed means. Bars show one sample standard deviation across initialisations on the same split. Horizontal spacing is categorical.',
 'seeds':'Within-seed changes in AUROC. Each symbol represents one initialisation. Lines connect the smallest and largest changes within a cohort. Vertical offsets separate overlapping observations.',
 'curves':'Ranking curves at 4,096 words. Curves average five runs after interpolation on a common grid. The dashed reference lines show random ranking at the observed class balance. AUROC and average precision were calculated before interpolation and averaging.',
 'ablation':'AUROC gains over the corresponding 100-word variant. Both panels use the same colour scale. Darker shading indicates larger gains.',
 'gc':'Distribution of total GC counts in 200-base windows. Each point shows the percentage of its class in a bin of five consecutive GC counts.',
 'matched':'Change in concordance from 100 to 4,096 words. Circles show AUROC gains across all pairs. Squares show gains among pairs with equal GC counts. Bars denote paired 95% genomic block intervals. The dotted line marks zero.',
-'modeldiff':'AUROC difference relative to full-vocabulary R2 (comparator minus R2). Values to the right of zero favour the comparator. Symbols distinguish cohorts. Horizontal bars show paired 95% genomic block intervals.',
+'modeldiff':'AUROC difference relative to full-vocabulary HiRegGraph-X (comparator minus HiRegGraph-X). Values to the right of zero favour the comparator. Symbols distinguish cohorts. Horizontal bars show paired 95% genomic block intervals.',
 'validation':'Human ENCODE validation scores from three vocabulary settings. Bars indicate one sample standard deviation over five seeds. The last observation uses the same endpoint as the main results.'}
 # Revised analyses. Values remain at full precision until display.
 sdir=Path('sensitivity')
@@ -159,12 +159,12 @@ tab('zeros','Windows containing no selected hexamer',['Subset']+[nr(z) for z in 
 tab('robust','Sensitivity to representation coverage and exact GC matching',['Cohort','Restriction','Units','Gain','Lower 95%','Upper 95%'],[[z,'Nonzero',nr(jointdf.loc[z,'windows_nonzero'])]+ci(pairdf.loc[('nonzero',z)]) for z in cells]+[[z,'Both',nr(jointdf.loc[z,'pairs_after'])]+[fmt(jointdf.loc[z,j]) for j in ['matched_gain_after','lower95','upper95']] for z in cells],'Nonzero counts windows with a retained top-100 hexamer and reports AUROC gains. Both counts equal-GC pairs among those windows and reports concordance gains. Both models use identical evaluation observations within a row.',[2.0,3.0,2.35,2.2,3.2,3.2],(4,))
 def pairtable(name,caption,pairs,note):
  tab(name,caption,['Contrast','Cohort','Estimate','Lower 95%','Upper 95%'],[[lab,z]+[('%.5f'%v0).replace('-','−') for v0 in pairdf.loc[(code,z),['estimate','low','high']]] for code,lab in pairs for z in cells],note,[5.6,2,2.5,3.1,3.1],tuple(range(4,4*len(pairs),4)))
-pairtable('fixed','Paired AUROC contrasts at 4,096 words',[('gc','GC − R2'),('word','Word only − R2'),('teacher','R2 − alignment only'),('DNA_LR','Frozen DNABERT − R2'),('DNA_tuned','Tuned DNABERT − R2')],'Each contrast subtracts the second score from the first. The third block estimates the incremental contribution of the teacher at equal duration. Each DNABERT configuration uses a single fit. Intervals condition on the observed scores and are unadjusted.')
+pairtable('fixed','Paired AUROC contrasts at 4,096 words',[('gc','GC − HiRegGraph-X'),('word','Word only − HiRegGraph-X'),('teacher','HiRegGraph-X − alignment only'),('DNA_LR','Frozen DNABERT − HiRegGraph-X'),('DNA_tuned','Tuned DNABERT − HiRegGraph-X')],'Each contrast subtracts the second score from the first. The third block estimates the incremental contribution of the teacher at equal duration. Each DNABERT configuration uses a single fit. Intervals condition on the observed scores and are unadjusted.')
 pairtable('selectci','Paired AUROC contrasts at 100 words',[('source-random','Source − random'),('source-mi100','Source − mutual information'),('source-oracle100','Source − target')],'Positive estimates favour the source ranking. The target ranking uses labels from the human FANTOM5 selector. Random subsets vary across the five initialisations.')
 run_counts=d.drop_duplicates('run').groupby('model').size()
 assert run_counts.to_dict()=={'CNN':10,'LR':16,'align':15,'cross':180,'dual':15,'plain':15,'seq':15,'tuned':2,'word':15}
 assert pd.read_csv('replay.csv').max_logit_error.max()==0
-tab('inventory','Accounting for fitted states and replay checks',['Family','Design','States','Replayed'],[['Complete R2','60 trajectories × 3 epochs','180','180'],['Other graph variants','5 variants × 3 sizes × 5 seeds','75','75'],['CNN','2 inputs × 5 seeds','10','10'],['Logistic regression','13 teachers + 3 comparators','16','0'],['Partial fine-tuning','2 encoders × 1 fit','2','0'],['Total','4 cohorts per state','283','265']],'The 13 vocabulary-specific logistic fits include the full TF–IDF comparator. The other three fits use mean vectors or frozen encoder representations. Replay counts refer to logit regeneration from stored parameters.',[4.7,7.2,2.1,2.4],(5,))
+tab('inventory','Accounting for fitted states and replay checks',['Family','Design','States','Replayed'],[['HiRegGraph-X','60 trajectories × 3 epochs','180','180'],['Other graph variants','5 variants × 3 sizes × 5 seeds','75','75'],['CNN','2 inputs × 5 seeds','10','10'],['Logistic regression','13 teachers + 3 comparators','16','0'],['Partial fine-tuning','2 encoders × 1 fit','2','0'],['Total','4 cohorts per state','283','265']],'The 13 vocabulary-specific logistic fits include the full TF–IDF comparator. The other three fits use mean vectors or frozen encoder representations. Replay counts refer to logit regeneration from stored parameters.',[4.7,7.2,2.1,2.4],(5,))
 
 text=Path('manuscript.txt').read_text(encoding='utf-8-sig').format(**args)
 lines=text.splitlines()
@@ -305,7 +305,13 @@ for line in lines:
     if doc.paragraphs:doc.paragraphs[-1].paragraph_format.keep_with_next=True
     pp=doc.add_paragraph();pp.alignment=1;pp.paragraph_format.space_after=Pt(7)
     mobj=wordmath(key);expr=mobj if mobj.tag==qn('m:oMath') else mobj.find('.//'+qn('m:oMath'))
-    pp._p.append(expr);pp.add_run('     ('+str(num)+')').font.size=Pt(10)
+    from docx.enum.text import WD_TAB_ALIGNMENT
+    pp.alignment=0
+    tabs=pp.paragraph_format.tab_stops
+    tabs.add_tab_stop(Cm(8.25), WD_TAB_ALIGNMENT.CENTER)
+    tabs.add_tab_stop(Cm(16.5), WD_TAB_ALIGNMENT.RIGHT)
+    pp.add_run('\t')
+    pp._p.append(expr);pp.add_run('\t('+str(num)+')').font.size=Pt(10)
  else:
     if line.startswith('https://github.com/'):
         from docx.opc.constants import RELATIONSHIP_TYPE as RT
@@ -340,7 +346,7 @@ for i,(key,row) in enumerate(bib.items(),1):
     rr=pp.add_run(doi);rr.font.size=Pt(10.5);rr.font.color.rgb=RGBColor.from_string('165369')
     link.append(rr._r);pp._p.append(link)
 latex.append(r'\end{thebibliography}\endgroup')
-doc.save('Manuscript.docx')
+doc.save('main.docx')
 Path('main.tex').write_text('\n'.join(latex+[r'\end{document}']),encoding='utf8')
 print('Exhibits:',len(figs),len(tbls),num,'Words',len(text.split()),'Abstract',len(lines[1].split()))
 

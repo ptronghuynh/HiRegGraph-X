@@ -11,7 +11,7 @@ with TemporaryDirectory(dir='.') as tmp:
         with ZipFile(part) as archive:
             archive.extractall(tmp)
     # Keep the v2.1 numerical inputs and render the current manuscript.
-    for name in ('publish.py', 'manuscript.txt'):
+    for name in ('publish.py', 'exhibits.py', 'manuscript.txt'):
         (Path(tmp)/name).write_bytes(Path(name).read_bytes())
     for script in ['scores.py','composition.py','matched_ci.py','intervals.py','additional.py','sensitivity/contrasts.py','sensitivity/joint.py','publish.py']:
         subprocess.run([sys.executable,script],cwd=tmp,check=True)

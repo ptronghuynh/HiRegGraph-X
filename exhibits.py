@@ -61,7 +61,7 @@ ax[0].legend(loc='lower right',ncol=2,frameon=False,fontsize=9.5)
 save(fig,'curves')
 # Changes from the 100-word comparator for each of six variants
 modes=['seq','word','dual','plain','align','cross']
-variants=['Sequence only','Word only','Concatenation','Cross addition','Alignment only','Complete R2']
+variants=['Sequence only','Word only','Concatenation','Cross addition','Alignment only','HiRegGraph-X']
 av=ab.groupby(['model','key','ds']).AUROC.mean()
 fig,ax=pair(3.7)
 for ix,(q,k) in enumerate(zip(ax,['lr500','lr4096'])):
@@ -97,7 +97,7 @@ def forest():
  save(fig,'matched')
 forest()
 # Auditable differences across classifiers
-models=[('lr4096','LR','TF–IDF + LR'),('mean','LR','Mean vectors + LR'),('onehot','CNN','One-hot CNN'),('embedding','CNN','Hexamer CNN'),('DNA','LR','DNABERT frozen'),('DNA','tuned','DNABERT tuned'),('NT','LR','NT-500M frozen'),('NT','tuned','NT-500M tuned'),('lr4096','cross','HiRegGraph-X R2')]
+models=[('lr4096','LR','TF–IDF + LR'),('mean','LR','Mean vectors + LR'),('onehot','CNN','One-hot CNN'),('embedding','CNN','Hexamer CNN'),('DNA','LR','DNABERT frozen'),('DNA','tuned','DNABERT tuned'),('NT','LR','NT-500M frozen'),('NT','tuned','NT-500M tuned'),('lr4096','cross','HiRegGraph-X')]
 def benchmark(k,mod):
  return base[(base.key==k)&(base.model==mod)].groupby('ds').AUROC.mean().loc[cells].to_numpy()
 pairci=pd.read_csv('sensitivity/paired.csv').set_index(['comparison','ds'])
@@ -111,7 +111,7 @@ for i,(k,mo,lab) in enumerate(models[:-1]):
 q.axvline(0,color='#324959',ls='--',lw=1.2);q.set_yticks(range(8),[row[2] for row in models[:-1]])
 q.set_ylim(7.55,-.65);grid(q,'x')
 q.legend(loc='upper left',ncol=2,frameon=False,fontsize=9,columnspacing=.4,handletextpad=.25)
-q.set_xlabel('AUROC difference relative to HiRegGraph-X R2');save(fig,'modeldiff')
+q.set_xlabel('AUROC difference relative to HiRegGraph-X');save(fig,'modeldiff')
 training=pd.read_csv('training.csv')
 fig,q=plt.subplots(figsize=(9,3.1),layout='constrained')
 for j,k in enumerate([100,500,4096]):

@@ -82,10 +82,10 @@ For each query, we selected the ten training windows with highest cosine similar
 Only training windows supplied neighbours. We measured label agreement after graph construction and assessed the influence of zero rows separately (Appendix B).\par
 \Needspace{4\baselineskip}
 \subsection{Sequence and hexamer branches}
-The reference classifier was HiRegGraph-X R2 (Figure~\ref{fig:architecture}). R2 denotes the second revision of HiRegGraph-X, which uses fixed graph operators and a shared basis of hexamer vectors. Its sequence branch combines the direct representation with the mean of its training neighbours. The second branch applies a shared projection to the graph-smoothed hexamer representation and its neighbour mean.\par
+HiRegGraph-X (Figure~\ref{fig:architecture}) uses fixed graph operators and a shared basis of hexamer vectors. Its sequence branch combines the direct representation with the mean of its training neighbours. The second branch applies a shared projection to the graph-smoothed hexamer representation and its neighbour mean.\par
 \par\smallskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \makebox[\linewidth][c]{\includegraphics[width=0.96\linewidth]{Architecture/HiRegGraph-X_R2.pdf}}
-\captionof{figure}{HiRegGraph-X R2. The sequence and hexamer branches share the same training neighbours. The two hexamer projections share weights. The classifier concatenates the sum of the branch outputs with the refined hexamer projection. Dropout operates only during training.}\label{fig:architecture}\end{minipage}\par\smallskip
+\captionof{figure}{HiRegGraph-X. The sequence and hexamer branches share the same training neighbours. The two hexamer projections share weights. The classifier concatenates the sum of the branch outputs with the refined hexamer projection. Dropout operates only during training.}\label{fig:architecture}\end{minipage}\par\smallskip
 The two graphs encode different relationships. An edge in P connects two hexamers on the basis of their sequence, whereas an edge in G links a window to a training example. For a fixed set of hexamers, only G depends on the distribution of training windows. Both operators remain fixed during optimisation for a given vocabulary.\par
 \Needspace{4\baselineskip}
 \subsection{Feature scaling and fusion}
@@ -115,7 +115,7 @@ Word only & – & Yes & – & – & –\\
 Concatenation & Yes & Yes & – & – & –\\
 Cross addition & Yes & Yes & Yes & – & –\\
 Alignment only & Yes & Yes & Yes & Yes & –\\
-Complete R2 & Yes & Yes & Yes & Yes & Yes\\
+HiRegGraph-X & Yes & Yes & Yes & Yes & Yes\\
 \bottomrule\end{tabular*}\par\footnotesize Addition includes neighbour refinement. Alignment only retains the supervised loss and omits the teacher. A dash indicates that the component was disabled. All variants share the same evaluation rows and training duration.
 \end{minipage}\par\medskip
 The single-branch variants replaced the omitted projection with zeros, preserving the width of the classifier input. The isolated word branch used the window representation B alone. Direct concatenation combined both projections without refining the word branch. Cross addition introduced the neighbour term in Equation~\eqref{eq:branches} and the sum in Equation~\eqref{eq:fused} together. We varied $\alpha$ separately at 100 words and retained checkpoints at epochs 20, 25 and 30 for the complete model.\par
@@ -258,30 +258,30 @@ All six variants improved from 100 to 4,096 words in each cohort (Table~\ref{tab
 100 & Concatenation & 0.7122 & 0.7390 & 0.7378 & 0.6909\\
 100 & Cross addition & 0.7095 & 0.7371 & 0.7380 & 0.6910\\
 100 & Alignment only & 0.7093 & 0.7370 & 0.7381 & 0.6912\\
-100 & Complete R2 & 0.7108 & 0.7387 & 0.7402 & 0.6927\\
+100 & HiRegGraph-X & 0.7108 & 0.7387 & 0.7402 & 0.6927\\
 \midrule
 500 & Sequence only & 0.7283 & 0.7553 & 0.7647 & 0.7008\\
 500 & Word only & 0.7271 & 0.7633 & 0.7641 & 0.7050\\
 500 & Concatenation & 0.7253 & 0.7580 & 0.7628 & 0.7032\\
 500 & Cross addition & 0.7240 & 0.7578 & 0.7618 & 0.7009\\
 500 & Alignment only & 0.7240 & 0.7578 & 0.7619 & 0.7011\\
-500 & Complete R2 & 0.7253 & 0.7598 & 0.7636 & 0.7034\\
+500 & HiRegGraph-X & 0.7253 & 0.7598 & 0.7636 & 0.7034\\
 \midrule
 4,096 & Sequence only & 0.7451 & 0.7935 & 0.7808 & 0.7133\\
 4,096 & Word only & 0.7507 & 0.7983 & 0.7813 & 0.7238\\
 4,096 & Concatenation & 0.7453 & 0.7859 & 0.7731 & 0.7165\\
 4,096 & Cross addition & 0.7438 & 0.7867 & 0.7741 & 0.7178\\
 4,096 & Alignment only & 0.7434 & 0.7863 & 0.7741 & 0.7176\\
-4,096 & Complete R2 & 0.7450 & 0.7894 & 0.7748 & 0.7209\\
-\bottomrule\end{tabular*}\par\footnotesize Five-seed means at epoch 30. Complete R2 uses the same predictions as the main vocabulary comparison. Single-branch variants set the other branch to zero.
+4,096 & HiRegGraph-X & 0.7450 & 0.7894 & 0.7748 & 0.7209\\
+\bottomrule\end{tabular*}\par\footnotesize Five-seed means at epoch 30. HiRegGraph-X uses the same predictions as the main vocabulary comparison. Single-branch variants set the other branch to zero.
 \end{minipage}\par\medskip
 \par\smallskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \makebox[\linewidth][c]{\includegraphics[width=0.88\linewidth]{figures/ablation.pdf}}
 \captionof{figure}{AUROC gains over the corresponding 100-word variant. Both panels use the same colour scale. Darker shading indicates larger gains.}\label{fig:ablation}\end{minipage}\par\smallskip
-At 4,096 words, the isolated hexamer branch ranked above R2 in every cohort. Only the human FANTOM5 interval excluded zero (Table~\ref{tab:fixed}).\par
+At 4,096 words, the isolated hexamer branch ranked above HiRegGraph-X in every cohort. Only the human FANTOM5 interval excluded zero (Table~\ref{tab:fixed}).\par
 \Needspace{4\baselineskip}
 \subsection{Training duration and neighbour weighting}
-On human FANTOM5, the isolated hexamer branch exceeded R2 by 0.0089 AUROC (95\% interval 0.0033 to 0.0146). This comparison removes several components together. We therefore examined the final training stage separately.\par
+On human FANTOM5, the isolated hexamer branch exceeded HiRegGraph-X by 0.0089 AUROC (95\% interval 0.0033 to 0.0146). This comparison removes several components together. We therefore examined the final training stage separately.\par
 \par\medskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \captionsetup{position=top}\captionof{table}{AUROC at successive training checkpoints}\label{tab:phases}
 \footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
@@ -323,17 +323,17 @@ Promoters had a higher median GC count than enhancers in every cohort (Figure~\r
 \captionsetup{position=top}\captionof{table}{GC content, ranking performance and matched pair coverage}\label{tab:comp}
 \footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
-\textbf{Cohort} & \textbf{Prom.} & \textbf{Enh.} & \textbf{GC} & \textbf{R2} & \textbf{GC $-$ R2} & \textbf{Pairs} & \textbf{Share}\\\midrule
+\textbf{Cohort} & \textbf{Prom.} & \textbf{Enh.} & \textbf{GC} & \textbf{HiRegGraph-X} & \textbf{GC $-$ HiRegGraph-X} & \textbf{Pairs} & \textbf{Share}\\\midrule
 HE & 118 & 96 & 0.7150 & 0.7450 & $-$0.0300 & 19,518 & 1.00\%\\
 HF & 119 & 90 & 0.7929 & 0.7894 & 0.0034 & 16,733 & 0.85\%\\
 ME & 124 & 101 & 0.7731 & 0.7748 & $-$0.0018 & 20,499 & 1.05\%\\
 MF & 115 & 97 & 0.7409 & 0.7209 & 0.0200 & 22,068 & 1.13\%\\
-\bottomrule\end{tabular*}\par\footnotesize Prom. and Enh. give median GC counts. GC and R2 give AUROC for the count alone and the full vocabulary at epoch 30. Pairs and share refer to equal-GC comparisons among 1,960,000 possible pairs.
+\bottomrule\end{tabular*}\par\footnotesize Prom. and Enh. give median GC counts. GC and HiRegGraph-X give AUROC for the count alone and the full vocabulary at epoch 30. Pairs and share refer to equal-GC comparisons among 1,960,000 possible pairs.
 \end{minipage}\par\medskip
 Exact agreement in GC count restricted the analysis to 0.85–1.13\% of the 1,960,000 possible pairs per cohort. Yet 88.4–97.8\% of individual windows contributed to at least one eligible pair. Pair coverage and window coverage differ because each window can be compared with several members of the other class.\par
 \Needspace{4\baselineskip}
 \subsection{Discrimination within GC strata}
-At epoch 30, GC count alone ranked below R2 in human ENCODE and above R2 in mouse FANTOM5. The latter difference was 0.0200 (95\% interval 0.0064 to 0.0338). The corresponding differences for human FANTOM5 (0.0034) and mouse ENCODE ($-$0.0018) were compatible with either direction (Table~\ref{tab:fixed}).\par
+At epoch 30, GC count alone ranked below HiRegGraph-X in human ENCODE and above HiRegGraph-X in mouse FANTOM5. The latter difference was 0.0200 (95\% interval 0.0064 to 0.0338). The corresponding differences for human FANTOM5 (0.0034) and mouse ENCODE ($-$0.0018) were compatible with either direction (Table~\ref{tab:fixed}).\par
 \par\smallskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \makebox[\linewidth][c]{\includegraphics[width=1\linewidth]{figures/matched.pdf}}
 \captionof{figure}{Change in concordance from 100 to 4,096 words. Circles show AUROC gains across all pairs. Squares show gains among pairs with equal GC counts. Bars denote paired 95\% genomic block intervals. The dotted line marks zero.}\label{fig:matched}\end{minipage}\par\smallskip
@@ -354,9 +354,9 @@ Figure~\ref{fig:matched} compares unrestricted and equal-GC gains. Under matchin
 Restricting the same pairs further to windows containing a top-100 hexamer preserved the human gains (0.0348 and 0.0541). Uncertainty remained greater in mice relative to the estimated effects (Table~\ref{tab:robust}).\par
 \Needspace{4\baselineskip}
 \subsection{Comparison with alternative classifiers}
-Five of eight comparators exceeded R2 in at least three cohorts (Table~\ref{tab:models}). Frozen and partially tuned DNABERT both ranked above R2 in all four. Each encoder configuration represents a single fit.\par
+Five of eight comparators exceeded HiRegGraph-X in at least three cohorts (Table~\ref{tab:models}). Frozen and partially tuned DNABERT both ranked above HiRegGraph-X in all four. Each encoder configuration represents a single fit.\par
 \par\medskip\noindent\begin{minipage}{\linewidth}\singlespacing
-\captionsetup{position=top}\captionof{table}{AUROC for alternative classifiers and HiRegGraph-X R2}\label{tab:models}
+\captionsetup{position=top}\captionof{table}{AUROC for alternative classifiers and HiRegGraph-X}\label{tab:models}
 \small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
 \textbf{Model} & \textbf{HE} & \textbf{HF} & \textbf{ME} & \textbf{MF}\\\midrule
@@ -371,16 +371,16 @@ DNABERT tuned & 0.7551 & 0.8283 & 0.7933 & 0.7585\\
 NT-500M frozen & 0.6944 & 0.7555 & 0.7284 & 0.6834\\
 NT-500M tuned & 0.7373 & 0.8159 & 0.7753 & 0.7369\\
 \midrule
-HiRegGraph-X R2 & 0.7450 & 0.7894 & 0.7748 & 0.7209\\
-\bottomrule\end{tabular*}\par\footnotesize LR denotes logistic regression. Frozen representations use LR. Tuned models update the final encoder block and head. CNNs and R2 use five seeds. Other entries are single fits.
+HiRegGraph-X & 0.7450 & 0.7894 & 0.7748 & 0.7209\\
+\bottomrule\end{tabular*}\par\footnotesize LR denotes logistic regression. Frozen representations use LR. Tuned models update the final encoder block and head. CNNs and HiRegGraph-X use five seeds. Other entries are single fits.
 \end{minipage}\par\medskip
 \par\smallskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \makebox[\linewidth][c]{\includegraphics[width=0.97\linewidth]{figures/modeldiff.pdf}}
-\captionof{figure}{AUROC difference relative to full-vocabulary R2 (comparator minus R2). Values to the right of zero favour the comparator. Symbols distinguish cohorts. Horizontal bars show paired 95\% genomic block intervals.}\label{fig:modeldiff}\end{minipage}\par\smallskip
+\captionof{figure}{AUROC difference relative to full-vocabulary HiRegGraph-X (comparator minus HiRegGraph-X). Values to the right of zero favour the comparator. Symbols distinguish cohorts. Horizontal bars show paired 95\% genomic block intervals.}\label{fig:modeldiff}\end{minipage}\par\smallskip
 The advantage of frozen DNABERT ranged from 0.0123 to 0.0235. All four paired intervals excluded zero (Figure~\ref{fig:modeldiff}). For mean vectors with LR, the difference changed sign between human ENCODE ($-$0.0152) and human FANTOM5 (0.0133).\par
 \Needspace{4\baselineskip}
 \subsection{Validation and computational cost}
-We retained epoch 30 despite the late decline in validation AUROC at full vocabulary (Figure~\ref{fig:validation}). Human FANTOM5 AUROC exceeded the GC baseline at epoch 20 (0.8001 versus 0.7929) and fell below it at epoch 30 (0.7894). Both intervals for this comparison included zero. On mouse ENCODE the interval favoured R2 at epoch 20 and included zero at epoch 30. The vocabulary gain was positive at both checkpoints in all cohorts.\par
+We retained epoch 30 despite the late decline in validation AUROC at full vocabulary (Figure~\ref{fig:validation}). Human FANTOM5 AUROC exceeded the GC baseline at epoch 20 (0.8001 versus 0.7929) and fell below it at epoch 30 (0.7894). Both intervals for this comparison included zero. On mouse ENCODE the interval favoured HiRegGraph-X at epoch 20 and included zero at epoch 30. The vocabulary gain was positive at both checkpoints in all cohorts.\par
 \par\smallskip\noindent\begin{minipage}{\linewidth}\singlespacing
 \makebox[\linewidth][c]{\includegraphics[width=1\linewidth]{figures/validation.pdf}}
 \captionof{figure}{Human ENCODE validation scores from three vocabulary settings. Bars indicate one sample standard deviation over five seeds. The last observation uses the same endpoint as the main results.}\label{fig:validation}\end{minipage}\par\smallskip
@@ -508,34 +508,34 @@ We used the same resampled windows for both sides of each contrast. For graph an
 \footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
 \textbf{Contrast} & \textbf{Cohort} & \textbf{Estimate} & \textbf{Lower 95\%} & \textbf{Upper 95\%}\\\midrule
-GC $-$ R2 & HE & $-$0.02999 & $-$0.04414 & $-$0.01661\\
-GC $-$ R2 & HF & 0.00341 & $-$0.00930 & 0.01537\\
-GC $-$ R2 & ME & $-$0.00176 & $-$0.01421 & 0.01022\\
-GC $-$ R2 & MF & 0.02000 & 0.00636 & 0.03379\\
+GC $-$ HiRegGraph-X & HE & $-$0.02999 & $-$0.04414 & $-$0.01661\\
+GC $-$ HiRegGraph-X & HF & 0.00341 & $-$0.00930 & 0.01537\\
+GC $-$ HiRegGraph-X & ME & $-$0.00176 & $-$0.01421 & 0.01022\\
+GC $-$ HiRegGraph-X & MF & 0.02000 & 0.00636 & 0.03379\\
 \midrule
-Word only $-$ R2 & HE & 0.00564 & $-$0.00005 & 0.01130\\
-Word only $-$ R2 & HF & 0.00888 & 0.00333 & 0.01465\\
-Word only $-$ R2 & ME & 0.00649 & $-$0.00036 & 0.01325\\
-Word only $-$ R2 & MF & 0.00292 & $-$0.00383 & 0.00999\\
+Word only $-$ HiRegGraph-X & HE & 0.00564 & $-$0.00005 & 0.01130\\
+Word only $-$ HiRegGraph-X & HF & 0.00888 & 0.00333 & 0.01465\\
+Word only $-$ HiRegGraph-X & ME & 0.00649 & $-$0.00036 & 0.01325\\
+Word only $-$ HiRegGraph-X & MF & 0.00292 & $-$0.00383 & 0.00999\\
 \midrule
-R2 $-$ alignment only & HE & 0.00162 & 0.00070 & 0.00264\\
-R2 $-$ alignment only & HF & 0.00318 & 0.00218 & 0.00411\\
-R2 $-$ alignment only & ME & 0.00070 & $-$0.00035 & 0.00171\\
-R2 $-$ alignment only & MF & 0.00324 & 0.00221 & 0.00427\\
+HiRegGraph-X $-$ alignment only & HE & 0.00162 & 0.00070 & 0.00264\\
+HiRegGraph-X $-$ alignment only & HF & 0.00318 & 0.00218 & 0.00411\\
+HiRegGraph-X $-$ alignment only & ME & 0.00070 & $-$0.00035 & 0.00171\\
+HiRegGraph-X $-$ alignment only & MF & 0.00324 & 0.00221 & 0.00427\\
 \midrule
-Frozen DNABERT $-$ R2 & HE & 0.01233 & 0.00142 & 0.02376\\
-Frozen DNABERT $-$ R2 & HF & 0.01935 & 0.00889 & 0.02931\\
-Frozen DNABERT $-$ R2 & ME & 0.01374 & 0.00265 & 0.02529\\
-Frozen DNABERT $-$ R2 & MF & 0.02349 & 0.01124 & 0.03616\\
+Frozen DNABERT $-$ HiRegGraph-X & HE & 0.01233 & 0.00142 & 0.02376\\
+Frozen DNABERT $-$ HiRegGraph-X & HF & 0.01935 & 0.00889 & 0.02931\\
+Frozen DNABERT $-$ HiRegGraph-X & ME & 0.01374 & 0.00265 & 0.02529\\
+Frozen DNABERT $-$ HiRegGraph-X & MF & 0.02349 & 0.01124 & 0.03616\\
 \midrule
-Tuned DNABERT $-$ R2 & HE & 0.01007 & $-$0.00017 & 0.02000\\
-Tuned DNABERT $-$ R2 & HF & 0.03883 & 0.02901 & 0.04782\\
-Tuned DNABERT $-$ R2 & ME & 0.01850 & 0.00768 & 0.02917\\
-Tuned DNABERT $-$ R2 & MF & 0.03760 & 0.02625 & 0.04882\\
+Tuned DNABERT $-$ HiRegGraph-X & HE & 0.01007 & $-$0.00017 & 0.02000\\
+Tuned DNABERT $-$ HiRegGraph-X & HF & 0.03883 & 0.02901 & 0.04782\\
+Tuned DNABERT $-$ HiRegGraph-X & ME & 0.01850 & 0.00768 & 0.02917\\
+Tuned DNABERT $-$ HiRegGraph-X & MF & 0.03760 & 0.02625 & 0.04882\\
 \bottomrule\end{tabular*}\par\footnotesize Each contrast subtracts the second score from the first. The third block estimates the incremental contribution of the teacher at equal duration. Each DNABERT configuration uses a single fit. Intervals condition on the observed scores and are unadjusted.
 \end{minipage}\par\medskip
-R2 had a positive advantage over GC count only in human ENCODE with an interval excluding zero. In mouse FANTOM5 the interval favoured GC count. In the other two cohorts, the data support a range of small positive and negative differences. Formal equivalence would require a specified margin.\par
-For human FANTOM5, GC minus R2 changed from $-$0.0073 (95\% interval $-$0.0193 to 0.0045) at epoch 20 to 0.0034 at epoch 30. S1 provides all paired estimates, including the earlier checkpoints and all eight alternative classifiers.\par
+HiRegGraph-X had a positive advantage over GC count only in human ENCODE with an interval excluding zero. In mouse FANTOM5 the interval favoured GC count. In the other two cohorts, the data support a range of small positive and negative differences. Formal equivalence would require a specified margin.\par
+For human FANTOM5, GC minus HiRegGraph-X changed from $-$0.0073 (95\% interval $-$0.0193 to 0.0045) at epoch 20 to 0.0034 at epoch 30. S1 provides all paired estimates, including the earlier checkpoints and all eight alternative classifiers.\par
 \Needspace{4\baselineskip}
 \section*{Appendix D. Feature selection and computational reproducibility}
 The selection comparison uses a common budget of 100 hexamers. For the random control, the seed specifies both the subset and the initialisation. We paired the seed-specific predictions with those of the source ranking before averaging the contrasts over the five fits (Table~\ref{tab:selectci}).\par
@@ -565,7 +565,7 @@ Source $-$ target & MF & $-$0.00512 & $-$0.02312 & 0.01293\\
 \small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}\toprule
 \textbf{Family} & \textbf{Design} & \textbf{States} & \textbf{Replayed}\\\midrule
-Complete R2 & 60 trajectories $\times$ 3 epochs & 180 & 180\\
+HiRegGraph-X & 60 trajectories $\times$ 3 epochs & 180 & 180\\
 Other graph variants & 5 variants $\times$ 3 sizes $\times$ 5 seeds & 75 & 75\\
 CNN & 2 inputs $\times$ 5 seeds & 10 & 10\\
 Logistic regression & 13 teachers + 3 comparators & 16 & 0\\
@@ -578,7 +578,7 @@ The 60 complete trajectories comprise 30 fits at six vocabulary sizes, 15 fits f
 We used separate CPU and GPU environments. Graph and convolutional models ran on CPU with Python 3.12, NumPy 2.5.5, scikit-learn 1.10.0 and PyTorch 2.16.0+cpu. Partial encoder tuning ran on GPU with PyTorch 2.9.1+cu128, CUDA 12.8 and Transformers 4.57.3. S1 includes dependency lists, input hashes, encoder revisions and analysis scripts.\par
 \Needspace{4\baselineskip}
 \section*{Abbreviations}
-AUROC, area under the receiver operating characteristic curve. CAGE, cap analysis of gene expression. ENCODE, Encyclopedia of DNA Elements. FANTOM5, Functional Annotation of the Mammalian Genome 5. GC, guanine and cytosine. MCC, Matthews correlation coefficient. R2, second revision of the HiRegGraph-X classifier. TSS, transcription start site.\par
+AUROC, area under the receiver operating characteristic curve. CAGE, cap analysis of gene expression. ENCODE, Encyclopedia of DNA Elements. FANTOM5, Functional Annotation of the Mammalian Genome 5. GC, guanine and cytosine. MCC, Matthews correlation coefficient. TSS, transcription start site.\par
 \Needspace{4\baselineskip}
 \section*{Competing interests}
 The author declares no competing interests.\par
@@ -590,8 +590,8 @@ Pham Trong Huynh is the sole author and takes responsibility for the study and m
 The author thanks the ENCODE and FANTOM consortia for making their data available.\par
 \Needspace{4\baselineskip}
 \section*{Data and code availability}
-The public GitHub release v2.1 provides the annotated windows, code and results (S1), all 283 prediction sets (S2) and fitted checkpoints. The additional analyses include the sampling permutations, coverage checks and paired comparisons. The archived predictions permit reanalysis without model training. The main branch provides the current manuscript and its typesetting code.\par
-{\small\color{ink}\url{https://github.com/ptronghuynh/HiRegGraph-X/releases/tag/v2.1}}\par
+The public HiRegGraph-X repository provides the annotated windows, code and results (S1), all 283 prediction sets (S2) and fitted checkpoints. The additional analyses include the sampling permutations, coverage checks and paired comparisons. The archived predictions permit reanalysis without model training.\par
+{\small\color{ink}\url{https://github.com/ptronghuynh/HiRegGraph-X}}\par
 \Needspace{5\baselineskip}\begingroup\fontsize{11}{13.2}\selectfont\begin{thebibliography}{99}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\interlinepenalty=10000
 \bibitem{encode} The ENCODE Project Consortium. Expanded encyclopaedias of DNA elements in the human and mouse genomes. Nature. 2020. Vol. 583, 699–710. DOI~\href{https://doi.org/10.1038/s41586-020-2493-4}{\nolinkurl{10.1038/s41586-020-2493-4}}
 \bibitem{ecorr} The ENCODE Project Consortium. Author Correction: Expanded encyclopaedias of DNA elements in the human and mouse genomes. Nature. 2022. Vol. 605, E3. DOI~\href{https://doi.org/10.1038/s41586-021-04226-3}{\nolinkurl{10.1038/s41586-021-04226-3}}

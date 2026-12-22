@@ -35,7 +35,7 @@ For each query, we selected the ten training windows with highest cosine similar
 Only training windows supplied neighbours. We measured label agreement after graph construction and assessed the influence of zero rows separately (Appendix B).
 %
 ##Sequence and hexamer branches
-The reference classifier was HiRegGraph-X R2 (FIG[architecture]). R2 denotes the second revision of HiRegGraph-X, which uses fixed graph operators and a shared basis of hexamer vectors. Its sequence branch combines the direct representation with the mean of its training neighbours. The second branch applies a shared projection to the graph-smoothed hexamer representation and its neighbour mean.
+HiRegGraph-X (FIG[architecture]) uses fixed graph operators and a shared basis of hexamer vectors. Its sequence branch combines the direct representation with the mean of its training neighbours. The second branch applies a shared projection to the graph-smoothed hexamer representation and its neighbour mean.
 !architecture
 The two graphs encode different relationships. An edge in P connects two hexamers on the basis of their sequence, whereas an edge in G links a window to a training example. For a fixed set of hexamers, only G depends on the distribution of training windows. Both operators remain fixed during optimisation for a given vocabulary.
 %
@@ -107,10 +107,10 @@ At 4,096 words, human FANTOM5 had higher AP than mouse ENCODE ({apHF} versus {ap
 All six variants improved from 100 to 4,096 words in each cohort (TAB[ablation], FIG[ablation]).
 @ablation
 !ablation
-At 4,096 words, the isolated hexamer branch ranked above R2 in every cohort. Only the human FANTOM5 interval excluded zero (TAB[fixed]).
+At 4,096 words, the isolated hexamer branch ranked above HiRegGraph-X in every cohort. Only the human FANTOM5 interval excluded zero (TAB[fixed]).
 %
 ##Training duration and neighbour weighting
-On human FANTOM5, the isolated hexamer branch exceeded R2 by {dwordHF} AUROC (95% interval {hfwordci}). This comparison removes several components together. We therefore examined the final training stage separately.
+On human FANTOM5, the isolated hexamer branch exceeded HiRegGraph-X by {dwordHF} AUROC (95% interval {hfwordci}). This comparison removes several components together. We therefore examined the final training stage separately.
 @phases
 Human FANTOM5 AUROC fell from {f20} to {full} between epochs 20 and 30 (TAB[phases]). Training duration and objective changed together. At equal duration, adding the teacher increased AUROC by {dteachHF} in this cohort. Across cohorts the changes were small, ranging from {dteachME} to {dteachMF}. Only the mouse ENCODE interval included zero (TAB[fixed]).
 @alpha
@@ -123,20 +123,20 @@ Promoters had a higher median GC count than enhancers in every cohort (FIG[gc]).
 Exact agreement in GC count restricted the analysis to 0.85–1.13% of the 1,960,000 possible pairs per cohort. Yet 88.4–97.8% of individual windows contributed to at least one eligible pair. Pair coverage and window coverage differ because each window can be compared with several members of the other class.
 %
 ##Discrimination within GC strata
-At epoch 30, GC count alone ranked below R2 in human ENCODE and above R2 in mouse FANTOM5. The latter difference was {dgcMF} (95% interval {mfgcci}). The corresponding differences for human FANTOM5 ({dgcHF}) and mouse ENCODE ({dgcME}) were compatible with either direction (TAB[fixed]).
+At epoch 30, GC count alone ranked below HiRegGraph-X in human ENCODE and above HiRegGraph-X in mouse FANTOM5. The latter difference was {dgcMF} (95% interval {mfgcci}). The corresponding differences for human FANTOM5 ({dgcHF}) and mouse ENCODE ({dgcME}) were compatible with either direction (TAB[fixed]).
 !matched
 @matched
 FIG[matched] compares unrestricted and equal-GC gains. Under matching, both human intervals excluded zero and both mouse intervals included zero (TAB[matched]). Full-vocabulary concordance among matched pairs was {equal} in human FANTOM5 and {mequal} in mouse FANTOM5.
 Restricting the same pairs further to windows containing a top-100 hexamer preserved the human gains ({jHE} and {jHF}). Uncertainty remained greater in mice relative to the estimated effects (TAB[robust]).
 %
 ##Comparison with alternative classifiers
-Five of eight comparators exceeded R2 in at least three cohorts (TAB[models]). Frozen and partially tuned DNABERT both ranked above R2 in all four. Each encoder configuration represents a single fit.
+Five of eight comparators exceeded HiRegGraph-X in at least three cohorts (TAB[models]). Frozen and partially tuned DNABERT both ranked above HiRegGraph-X in all four. Each encoder configuration represents a single fit.
 @models
 !modeldiff
 The advantage of frozen DNABERT ranged from {hefroz} to {mffroz}. All four paired intervals excluded zero (FIG[modeldiff]). For mean vectors with LR, the difference changed sign between human ENCODE ({diffHE}) and human FANTOM5 ({diffHF}).
 %
 ##Validation and computational cost
-We retained epoch 30 despite the late decline in validation AUROC at full vocabulary (FIG[validation]). Human FANTOM5 AUROC exceeded the GC baseline at epoch 20 ({f20} versus {gc}) and fell below it at epoch 30 ({full}). Both intervals for this comparison included zero. On mouse ENCODE the interval favoured R2 at epoch 20 and included zero at epoch 30. The vocabulary gain was positive at both checkpoints in all cohorts.
+We retained epoch 30 despite the late decline in validation AUROC at full vocabulary (FIG[validation]). Human FANTOM5 AUROC exceeded the GC baseline at epoch 20 ({f20} versus {gc}) and fell below it at epoch 30 ({full}). Both intervals for this comparison included zero. On mouse ENCODE the interval favoured HiRegGraph-X at epoch 20 and included zero at epoch 30. The vocabulary gain was positive at both checkpoints in all cohorts.
 !validation
 @runtime
 On an AMD Ryzen 7 6800H CPU with three computational threads, graph construction at full vocabulary took {prep} seconds after shared feature extraction (TAB[runtime]). The median forward pass took {infer} milliseconds for one batch of 11,200 cached evaluation inputs. This estimate excludes feature extraction and graph construction.
@@ -180,8 +180,8 @@ Before excluding zero rows, 2,719 HE, 2,519 HF, 2,737 ME and 2,474 MF windows pa
 #Appendix C. Paired classifier comparisons
 We used the same resampled windows for both sides of each contrast. For graph and convolutional models, we computed AUROC separately for each seed and averaged the resulting scores within each draw. Single-fit comparators retained the same prediction vector throughout. TAB[fixed] gives the differences before rounding the component scores.
 @fixed
-R2 had a positive advantage over GC count only in human ENCODE with an interval excluding zero. In mouse FANTOM5 the interval favoured GC count. In the other two cohorts, the data support a range of small positive and negative differences. Formal equivalence would require a specified margin.
-For human FANTOM5, GC minus R2 changed from −0.0073 (95% interval −0.0193 to 0.0045) at epoch 20 to 0.0034 at epoch 30. S1 provides all paired estimates, including the earlier checkpoints and all eight alternative classifiers.
+HiRegGraph-X had a positive advantage over GC count only in human ENCODE with an interval excluding zero. In mouse FANTOM5 the interval favoured GC count. In the other two cohorts, the data support a range of small positive and negative differences. Formal equivalence would require a specified margin.
+For human FANTOM5, GC minus HiRegGraph-X changed from −0.0073 (95% interval −0.0193 to 0.0045) at epoch 20 to 0.0034 at epoch 30. S1 provides all paired estimates, including the earlier checkpoints and all eight alternative classifiers.
 %
 #Appendix D. Feature selection and computational reproducibility
 The selection comparison uses a common budget of 100 hexamers. For the random control, the seed specifies both the subset and the initialisation. We paired the seed-specific predictions with those of the source ranking before averaging the contrasts over the five fits (TAB[selectci]).
@@ -191,7 +191,7 @@ The 60 complete trajectories comprise 30 fits at six vocabulary sizes, 15 fits f
 We used separate CPU and GPU environments. Graph and convolutional models ran on CPU with Python 3.12, NumPy 2.5.5, scikit-learn 1.10.0 and PyTorch 2.16.0+cpu. Partial encoder tuning ran on GPU with PyTorch 2.9.1+cu128, CUDA 12.8 and Transformers 4.57.3. S1 includes dependency lists, input hashes, encoder revisions and analysis scripts.
 %
 #Abbreviations
-AUROC, area under the receiver operating characteristic curve. CAGE, cap analysis of gene expression. ENCODE, Encyclopedia of DNA Elements. FANTOM5, Functional Annotation of the Mammalian Genome 5. GC, guanine and cytosine. MCC, Matthews correlation coefficient. R2, second revision of the HiRegGraph-X classifier. TSS, transcription start site.
+AUROC, area under the receiver operating characteristic curve. CAGE, cap analysis of gene expression. ENCODE, Encyclopedia of DNA Elements. FANTOM5, Functional Annotation of the Mammalian Genome 5. GC, guanine and cytosine. MCC, Matthews correlation coefficient. TSS, transcription start site.
 #Competing interests
 The author declares no competing interests.
 #Author contributions and funding
@@ -199,6 +199,6 @@ Pham Trong Huynh is the sole author and takes responsibility for the study and m
 #Acknowledgements
 The author thanks the ENCODE and FANTOM consortia for making their data available.
 #Data and code availability
-The public GitHub release v2.1 provides the annotated windows, code and results (S1), all 283 prediction sets (S2) and fitted checkpoints. The additional analyses include the sampling permutations, coverage checks and paired comparisons. The archived predictions permit reanalysis without model training. The main branch provides the current manuscript and its typesetting code.
-https://github.com/ptronghuynh/HiRegGraph-X/releases/tag/v2.1
+The public HiRegGraph-X repository provides the annotated windows, code and results (S1), all 283 prediction sets (S2) and fitted checkpoints. The additional analyses include the sampling permutations, coverage checks and paired comparisons. The archived predictions permit reanalysis without model training.
+https://github.com/ptronghuynh/HiRegGraph-X
 #References

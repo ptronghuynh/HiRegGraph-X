@@ -1,17 +1,17 @@
-# HiRegGraph-X R2
+# HiRegGraph-X
 
 **Hexamer vocabulary size and base composition in promoter–enhancer classification across human and mouse datasets**  
 Pham Trong Huynh · Ho Chi Minh City University of Natural Resources and Environment
 
-The review manuscript on GitHub main uses double-spaced body text. Compilation requires the LaTeX packages setspace and needspace. Release v2.1 preserves the original data and predictions. To reproduce the current text from the release, replace manuscript.txt and publish.py in the extracted directory with their counterparts from main before running publish.py.
+The review manuscript on GitHub main uses double-spaced body text. Compilation requires the LaTeX packages setspace and needspace. Release v2.1 preserves the original data and predictions. To reproduce the current text from the release, replace manuscript.txt, exhibits.py and publish.py in the extracted directory with their counterparts from main before running publish.py.
 
 [Download the versioned data, predictions and checkpoints](https://github.com/ptronghuynh/HiRegGraph-X/releases/tag/v2.1). Verify the archives against SHA256SUMS.txt before extraction. A source checkout already contains S1. Extract S2.zip into the same directory to reproduce the report. For checkpoint replay, extract Checkpoints.zip there and run features.py before verify_models.py. The pretrained backbone weights are external dependencies.
 
-This is an independent reconstruction. The earlier unpublished draft, its audit, historical scores and old graphs are not input to any calculation. The older values cannot be attributed to particular checkpoints. R2 uses SVD instead of skip-gram, fixed graph aggregation instead of the unavailable GraphSAGE implementation, and a separate within-vocabulary logistic teacher instead of foundation-model teachers. All four evaluation sets are new.
+This is an independent reconstruction. The earlier unpublished draft, its audit, historical scores and old graphs are not input to any calculation. The older values cannot be attributed to particular checkpoints. HiRegGraph-X uses SVD instead of skip-gram, fixed graph aggregation instead of the unavailable GraphSAGE implementation, and a separate within-vocabulary logistic teacher instead of foundation-model teachers. All four evaluation sets are new.
 
-## Changes in v2.1
+## Data release v2.1
 
-The classifier and stored predictions remain R2. The original block bootstrap indexed tied score groups at their final element. Version 2.1 groups equal scores at their first position and checks weighted AUROC against scikit-learn. The corrected point estimates and intervals replace the earlier bootstrap values. The primary conclusions are unchanged. The primary AUROC sweep, checkpoint weights and fitted states have not been replaced.
+The original block bootstrap indexed tied score groups at their final element. Version 2.1 groups equal scores at their first position and checks weighted AUROC against scikit-learn. The corrected point estimates and intervals replace the earlier bootstrap values. The primary conclusions are unchanged. The primary AUROC sweep, checkpoint weights and fitted states have not been replaced.
 
 Average precision replaces trapezoidal PR area in Table 7. Both remain in metrics.csv. Figure 2 and Figure 9 show sample standard deviations. The model contrasts use paired block intervals conditional on the fitted states. Sensitivity analyses use the same genomic split. The code, reversed sample predictions and tables are in sensitivity/. The checks described below use the supplied predictions. Regenerating the original candidate pools requires the raw project data described separately.
 
