@@ -3,7 +3,7 @@
 **Hexamer vocabulary size and base composition in promoter–enhancer classification across human and mouse datasets**  
 Pham Trong Huynh · Ho Chi Minh City University of Natural Resources and Environment
 
-The review manuscript on GitHub main uses continuous line numbering and double-spaced body text. Compilation requires the LaTeX packages lineno, setspace and needspace. Release v2.1 preserves the original data and predictions. To reproduce the current text from the release, replace manuscript.txt and publish.py in the extracted directory with their counterparts from main before running publish.py.
+The review manuscript on GitHub main uses double-spaced body text. Compilation requires the LaTeX packages setspace and needspace. Release v2.1 preserves the original data and predictions. To reproduce the current text from the release, replace manuscript.txt and publish.py in the extracted directory with their counterparts from main before running publish.py.
 
 [Download the versioned data, predictions and checkpoints](https://github.com/ptronghuynh/HiRegGraph-X/releases/tag/v2.1). Verify the archives against SHA256SUMS.txt before extraction. A source checkout already contains S1. Extract S2.zip into the same directory to reproduce the report. For checkpoint replay, extract Checkpoints.zip there and run features.py before verify_models.py. The pretrained backbone weights are external dependencies.
 

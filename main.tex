@@ -3,10 +3,7 @@
 \usepackage[margin=23mm,headheight=16pt,headsep=7mm,footskip=12mm]{geometry}
 \usepackage{amsmath,amssymb,mathptmx,graphicx,booktabs,caption,xcolor,fancyhdr,microtype,titlesec}
 \usepackage{setspace,needspace}
-\usepackage[running]{lineno}
 \usepackage[hidelinks]{hyperref}
-\renewcommand{\linenumberfont}{\normalfont\sffamily\scriptsize\color{ruleink}}
-\setlength{\linenumbersep}{10pt}
 \urlstyle{same}\hypersetup{pdfauthor={Pham Trong Huynh}}
 \definecolor{ink}{HTML}{153E4C}
 \definecolor{ruleink}{HTML}{47636D}
@@ -27,7 +24,7 @@
 \begin{center}{\LARGE\bfseries 
 Hexamer vocabulary size and base composition in promoter–enhancer classification across human and mouse datasets
 }\par \vspace{3pt}{\large Pham Trong Huynh}\par {\small Faculty of Information Technology, Ho Chi Minh City University of Natural Resources and Environment, 236B Le Van Sy, Ho Chi Minh City, Vietnam\\Corresponding author   $\cdot$   pthuynh@hcmunre.edu.vn}\end{center}
-\doublespacing\linenumbers
+\doublespacing
 \section*{Abstract}
 \textbf{Introduction.} Base composition and annotation criteria complicate comparisons of promoter–enhancer classifiers. We asked whether broader hexamer coverage improves ranking across resources and among sequences of equal GC content. \textbf{Methods.} We trained a two-branch classifier on human ENCODE, adapted it using mouse ENCODE features and evaluated transfer on held-out chromosomes. Four balanced human and mouse ENCODE and FANTOM5 cohorts each contained 2,800 windows. We compared six nested vocabularies across five initialisations, alternative classifiers and a GC-only score. Paired genomic block intervals condition on the fitted models and one chromosome split. \textbf{Results.} Expanding the vocabulary from 100 to 4,096 hexamers increased mean area under the receiver operating characteristic curve (AUROC) by 0.0343 and 0.0507 on human ENCODE and FANTOM5, respectively, and by 0.0346 and 0.0282 in mice. The species difference in resource contrasts was $-$0.0228 (95\% interval $-$0.0544 to 0.0085). Gains remained positive across 24 sampling orders (four distinct designs). GC count alone ranked below the two-branch classifier at full vocabulary on human ENCODE and above it on mouse FANTOM5. The other two GC contrasts had intervals spanning zero. Equal-GC pairs comprised 0.85–1.13\% of possible pairs. After excluding windows lacking a top-100 hexamer, matched concordance increased by 0.0348 and 0.0541 in humans. Both mouse intervals included zero. Frozen DNABERT features with logistic regression outperformed the two-branch classifier in all four cohorts. \textbf{Conclusion.} Broader vocabularies improved ranking across annotation schemes. Evidence for a gain within GC strata was clearest in humans.\par
 {\small\bfseries Keywords — cis-regulatory elements, promoter–enhancer classification, hexamers, GC content, comparative genomics}\par

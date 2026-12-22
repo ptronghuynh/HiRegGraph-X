@@ -207,10 +207,6 @@ doc.styles['Normal'].paragraph_format.alignment=3
 ls=doc.styles['Line Number'] if 'Line Number' in doc.styles else doc.styles.add_style('Line Number',2)
 ls.font.name='Arial';ls.font.size=Pt(8);ls.font.color.rgb=RGBColor.from_string('47636D')
 sec.different_first_page_header_footer=True
-ln=OxmlElement('w:lnNumType')
-for key,value in [('countBy','1'),('start','0'),('restart','continuous'),('distance','230')]:
-    ln.set(qn('w:'+key),value)
-sec._sectPr.insert_element_before(ln,'w:pgNumType','w:cols','w:titlePg','w:docGrid')
 head=sec.header.paragraphs[0];head.alignment=0
 r0=head.add_run('PHAM TRONG HUYNH     /     HEXAMER VOCABULARY AND BASE COMPOSITION');r0.font.name='Arial';r0.font.size=Pt(8);r0.font.color.rgb=RGBColor.from_string('42616D')
 foot=sec.footer.paragraphs[0];foot.alignment=1
@@ -222,10 +218,7 @@ latex=[r'''\ifdefined\pdfminorversion\pdfminorversion=7\relax\fi
 \usepackage[margin=23mm,headheight=16pt,headsep=7mm,footskip=12mm]{geometry}
 \usepackage{amsmath,amssymb,mathptmx,graphicx,booktabs,caption,xcolor,fancyhdr,microtype,titlesec}
 \usepackage{setspace,needspace}
-\usepackage[running]{lineno}
 \usepackage[hidelinks]{hyperref}
-\renewcommand{\linenumberfont}{\normalfont\sffamily\scriptsize\color{ruleink}}
-\setlength{\linenumbersep}{10pt}
 \urlstyle{same}\hypersetup{pdfauthor={Pham Trong Huynh}}
 \definecolor{ink}{HTML}{153E4C}
 \definecolor{ruleink}{HTML}{47636D}
@@ -243,7 +236,7 @@ latex=[r'''\ifdefined\pdfminorversion\pdfminorversion=7\relax\fi
 \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
 \raggedbottom
 \begin{document}\thispagestyle{empty}
-\begin{center}{\LARGE\bfseries ''',tx(title),r'}\par \vspace{3pt}{\large '+author+r'}\par {\small '+r'\\'.join(map(tx,aff))+r'}\end{center}',r'\doublespacing\linenumbers']
+\begin{center}{\LARGE\bfseries ''',tx(title),r'}\par \vspace{3pt}{\large '+author+r'}\par {\small '+r'\\'.join(map(tx,aff))+r'}\end{center}',r'\doublespacing']
 def wpara(t,size=11.5,bold=False,just=True):
  para=p(t,size,bold);para.alignment=3 if just else 0
  para.paragraph_format.widow_control=True
